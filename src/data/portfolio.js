@@ -12,7 +12,7 @@ export const projects = [
     tag: "LIVE FULL-STACK APP",
     desc: "A pale-lavender Apple-editorial VTuber music, merch, and live-schedule platform — featuring an interactive Polaroid deck hero, hanging lanyard event countdowns, searchable discography, interactive stream calendar, Google Form merch storefront, and a JWT-protected Admin Studio with inline 16:10 photo crop/rotate, direct swap ordering, and live site-text CMS. Built with React 19, TypeScript, and Spring Boot (Java 21) on Neon PostgreSQL, Docker on Render, and Vercel.",
     stack: ["React 19 + TypeScript", "Spring Boot + Java 21", "Neon PostgreSQL", "JWT Studio + Live CMS"],
-    demoUrl: "https://frontend-cdev.vercel.app",
+    demoUrl: "https://frontend-cdov.vercel.app",
     demoAction: "View live website",
     url: "https://github.com/AivaN-Bash/TAeOH",
     action: "View source on GitHub",

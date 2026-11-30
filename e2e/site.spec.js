@@ -53,7 +53,7 @@ test("TAeOH appears first while Hall of Fame and Hotel Self Check-in remain feat
   const taeohProject = page.locator(".timeline-item").first();
   await expect(taeohProject.locator("h2")).toHaveText("TAeOH テオ — VTuber Platform");
   await expect(taeohProject.getByRole("link", { name: /View live website/ }))
-    .toHaveAttribute("href", "https://frontend-cdev.vercel.app");
+    .toHaveAttribute("href", "https://frontend-cdov.vercel.app");
   await expect(taeohProject.getByRole("link", { name: /View source on GitHub/ }))
     .toHaveAttribute("href", "https://github.com/AivaN-Bash/TAeOH");
   await expect(taeohProject.locator(".taeoh-studio-canvas"))
