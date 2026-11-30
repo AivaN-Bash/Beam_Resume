@@ -8,6 +8,16 @@ export const nav = [
 
 export const projects = [
   {
+    title: "TAeOH テオ — VTuber Platform",
+    tag: "LIVE FULL-STACK APP",
+    desc: "A pale-lavender Apple-editorial VTuber music, merch, and live-schedule platform — featuring an interactive Polaroid deck hero, hanging lanyard event countdowns, searchable discography, interactive stream calendar, Google Form merch storefront, and a JWT-protected Admin Studio with inline 16:10 photo crop/rotate, direct swap ordering, and live site-text CMS. Built with React 19, TypeScript, and Spring Boot (Java 21) on Neon PostgreSQL, Docker on Render, and Vercel.",
+    stack: ["React 19 + TypeScript", "Spring Boot + Java 21", "Neon PostgreSQL", "JWT Studio + Live CMS"],
+    demoUrl: "https://frontend-cdev.vercel.app",
+    demoAction: "View live website",
+    url: "https://github.com/AivaN-Bash/TAeOH",
+    action: "View source on GitHub",
+  },
+  {
     title: "Hall of Fame",
     tag: "LIVE FULL-STACK APP",
     desc: "A DARK-inspired personal media archive for series, films, anime, games, and music — featuring a 3D helix ribbon hero, glass collection folders, fluid Apple-style motion, ⌘K global search, tier filtering, and written “why I love it” reviews. Built with React 19, TypeScript, and Spring Boot (Java 21), backed by Supabase PostgreSQL (RLS) and Supabase Storage for cloud poster uploads.",
@@ -92,7 +102,7 @@ export const pageMetadata = {
   },
   "/projects": {
     title: "Projects — Phawat Tanajiranon",
-    description: "Personal software projects including a full-stack Hall of Fame media archive on Supabase, a bilingual hotel self check-in kiosk, electricity cost estimation, Java chess, and VALORANT analysis.",
+    description: "Personal software projects including the TAeOH VTuber music & merch platform on Neon PostgreSQL, a full-stack Hall of Fame media archive on Supabase, a bilingual hotel self check-in kiosk, electricity cost estimation, Java chess, and VALORANT analysis.",
   },
   "/skills": {
     title: "Skills — Phawat Tanajiranon",
