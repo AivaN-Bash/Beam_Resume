@@ -10,8 +10,8 @@ export const projects = [
   {
     title: "Hall of Fame",
     tag: "LIVE FULL-STACK APP",
-    desc: "A personal full-stack media archive for series, films, anime, games, and music, with a written “why I love it” for every entry and in-site administration. Built with React and TypeScript on Vite, with a Spring Boot and PostgreSQL backend.",
-    stack: ["React + TypeScript", "Spring Boot + Java 21", "PostgreSQL", "JWT admin editing"],
+    desc: "A DARK-inspired personal media archive for series, films, anime, games, and music — featuring a 3D helix ribbon hero, glass collection folders, fluid Apple-style motion, ⌘K global search, tier filtering, and written “why I love it” reviews. Built with React 19, TypeScript, and Spring Boot (Java 21), backed by Supabase PostgreSQL (RLS) and Supabase Storage for cloud poster uploads.",
+    stack: ["React 19 + TypeScript", "Spring Boot + Java 21", "Supabase Postgres & Storage", "JWT admin + ⌘K search"],
     demoUrl: "https://web-two-theta-28.vercel.app",
     demoAction: "View live website",
     url: "https://github.com/AivaN-Bash/Hall_of_Frame",
@@ -92,7 +92,7 @@ export const pageMetadata = {
   },
   "/projects": {
     title: "Projects — Phawat Tanajiranon",
-    description: "Personal software projects including a bilingual hotel self check-in kiosk, electricity cost estimation, Java chess, and VALORANT analysis.",
+    description: "Personal software projects including a full-stack Hall of Fame media archive on Supabase, a bilingual hotel self check-in kiosk, electricity cost estimation, Java chess, and VALORANT analysis.",
   },
   "/skills": {
     title: "Skills — Phawat Tanajiranon",
