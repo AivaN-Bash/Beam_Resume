@@ -3,6 +3,7 @@ import CalculatorAppScene from "../components/CalculatorAppScene";
 import ChessReplayScene from "../components/ChessReplayScene";
 import HallOfFameScene from "../components/HallOfFameScene";
 import HotelCheckinScene from "../components/HotelCheckinScene";
+import MonoVaultScene from "../components/MonoVaultScene";
 import Page from "../components/Page";
 import PortfolioMarqueeScene from "../components/PortfolioMarqueeScene";
 import TaeohStudioScene from "../components/TaeohStudioScene";
@@ -11,6 +12,7 @@ import { contactInfo, projects } from "../data/portfolio";
 
 const PROJECT_ART = {
   "TAeOH テオ — VTuber Platform": { Scene: TaeohStudioScene, caption: "TAEOH STUDIO / LIVE CMS", detail: "SONGS / MERCH / SCHEDULE" },
+  "MONO/VAULT — Editorial Marketplace": { Scene: MonoVaultScene, caption: "MONO/VAULT / STUDIO AUTH", detail: "SHOP / COLOR API / ADMIN" },
   "Hall of Fame": { Scene: HallOfFameScene, caption: "PERSONAL MEDIA ARCHIVE", detail: "SERIES / FILM / GAME / MUSIC" },
   "Hotel Self Check-in": { Scene: HotelCheckinScene, caption: "BILINGUAL HOTEL KIOSK", detail: "CHECK-IN / CHECK-OUT" },
   "Watt Wise": { Scene: CalculatorAppScene, caption: "BILL ESTIMATE / THB", detail: "KEYPAD / MOCKUP" },

@@ -18,6 +18,16 @@ export const projects = [
     action: "View source on GitHub",
   },
   {
+    title: "MONO/VAULT — Editorial Marketplace",
+    tag: "LIVE FULL-STACK APP",
+    desc: "A POISE-themed editorial fashion and objects marketplace — featuring a layered Milan Duomo hero with looping canvas birds, interactive 24-color swatches with backend photo color extraction, animated bag dispatch with demo QR checkout, an interactive Doodle Crew footer, and a JWT-protected Admin Control Room with inline stock steppers and WebP photo cropping. Built with React 19, TypeScript, and Spring Boot (Java 21) on Neon PostgreSQL, Docker on Render, and Vercel.",
+    stack: ["React 19 + TypeScript", "Spring Boot + Java 21", "Neon PostgreSQL", "Admin CMS + Color API"],
+    demoUrl: "https://marketplacemono.vercel.app",
+    demoAction: "View live website",
+    url: "https://github.com/AivaN-Bash/Marketplace_MONO",
+    action: "View source on GitHub",
+  },
+  {
     title: "Hall of Fame",
     tag: "LIVE FULL-STACK APP",
     desc: "A DARK-inspired personal media archive for series, films, anime, games, and music — featuring a 3D helix ribbon hero, glass collection folders, fluid Apple-style motion, ⌘K global search, tier filtering, and written “why I love it” reviews. Built with React 19, TypeScript, and Spring Boot (Java 21), backed by Supabase PostgreSQL (RLS) and Supabase Storage for cloud poster uploads.",
@@ -102,7 +112,7 @@ export const pageMetadata = {
   },
   "/projects": {
     title: "Projects — Phawat Tanajiranon",
-    description: "Personal software projects including the TAeOH VTuber music & merch platform on Neon PostgreSQL, a full-stack Hall of Fame media archive on Supabase, a bilingual hotel self check-in kiosk, electricity cost estimation, Java chess, and VALORANT analysis.",
+    description: "Personal software projects including the TAeOH VTuber music & merch platform, MONO/VAULT editorial marketplace on Neon PostgreSQL, a full-stack Hall of Fame media archive on Supabase, a bilingual hotel self check-in kiosk, electricity cost estimation, Java chess, and VALORANT analysis.",
   },
   "/skills": {
     title: "Skills — Phawat Tanajiranon",

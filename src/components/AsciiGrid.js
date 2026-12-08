@@ -1,6 +1,9 @@
 const BOX_STYLES = {
   ascii: { h: "-", v: "|", tl: "+", tr: "+", bl: "+", br: "+" },
   rounded: { h: "─", v: "│", tl: "╭", tr: "╮", bl: "╰", br: "╯" },
+  light: { h: "─", v: "│", tl: "┌", tr: "┐", bl: "└", br: "┘" },
+  heavy: { h: "━", v: "┃", tl: "┏", tr: "┓", bl: "┗", br: "┛" },
+  double: { h: "═", v: "║", tl: "╔", tr: "╗", bl: "╚", br: "╝" },
 };
 
 /** Shared 2D character and color-key grid for procedural ASCII scenes. */
