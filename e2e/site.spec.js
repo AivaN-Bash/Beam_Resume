@@ -47,7 +47,7 @@ for (const [route, metadata] of routes) {
   });
 }
 
-test("TAeOH appears first while Hall of Fame and Hotel Self Check-in remain featured", async ({ page }) => {
+test("TAeOH, MONO/VAULT, Hall of Fame, and Hotel Self Check-in appear in featured order", async ({ page }) => {
   await page.goto(routeUrl("/projects"), { waitUntil: "domcontentloaded" });
 
   const taeohProject = page.locator(".timeline-item").first();
@@ -59,7 +59,16 @@ test("TAeOH appears first while Hall of Fame and Hotel Self Check-in remain feat
   await expect(taeohProject.locator(".taeoh-studio-canvas"))
     .toBeVisible();
 
-  const hallOfFameProject = page.locator(".timeline-item").nth(1);
+  const monoVaultProject = page.locator(".timeline-item").nth(1);
+  await expect(monoVaultProject.locator("h2")).toHaveText("MONO/VAULT — Editorial Marketplace");
+  await expect(monoVaultProject.getByRole("link", { name: /View live website/ }))
+    .toHaveAttribute("href", "https://marketplacemono.vercel.app");
+  await expect(monoVaultProject.getByRole("link", { name: /View source on GitHub/ }))
+    .toHaveAttribute("href", "https://github.com/AivaN-Bash/Marketplace_MONO");
+  await expect(monoVaultProject.locator(".mono-vault-canvas"))
+    .toBeVisible();
+
+  const hallOfFameProject = page.locator(".timeline-item").nth(2);
   await expect(hallOfFameProject.locator("h2")).toHaveText("Hall of Fame");
   await expect(hallOfFameProject.getByRole("link", { name: /View live website/ }))
     .toHaveAttribute("href", "https://web-two-theta-28.vercel.app");
@@ -68,7 +77,7 @@ test("TAeOH appears first while Hall of Fame and Hotel Self Check-in remain feat
   await expect(hallOfFameProject.locator(".hall-of-fame-canvas"))
     .toBeVisible();
 
-  const hotelProject = page.locator(".timeline-item").nth(2);
+  const hotelProject = page.locator(".timeline-item").nth(3);
   await expect(hotelProject.locator("h2")).toHaveText("Hotel Self Check-in");
   await expect(hotelProject.getByRole("link", { name: /Try the hotel kiosk/ }))
     .toHaveAttribute("href", "https://frontend-nine-kohl-nzqk24mi4s.vercel.app/");
