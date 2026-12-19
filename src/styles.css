@@ -239,8 +239,7 @@ a {
   align-items: center;
   gap: clamp(12px, 2vw, 28px);
   padding: 7px 8px 7px 14px;
-  position: sticky;
-  top: 12px;
+  position: relative;
   border-radius: 999px;
   background: rgba(9, 10, 14, .92);
   background: color-mix(in srgb, var(--mist) 90%, transparent);
@@ -2617,6 +2616,7 @@ blockquote, .quote {
     width: calc(100% - 24px);
     height: 64px;
     margin-top: 8px;
+    position: sticky;
     top: 8px;
     grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 6px;
