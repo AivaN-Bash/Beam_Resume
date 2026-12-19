@@ -1125,18 +1125,19 @@ h2 em {
   border-radius: 4px;
 }
 
-/* Sculpted Metaphor editorial italic stamp with vertical drop-hairline into the diamond */
+/* Crisp, highly legible milestone date stamp with vertical drop-hairline into the diamond */
 .fact-step-date {
   position: relative;
   display: inline-block;
-  padding-bottom: 14px;
+  padding-bottom: 13px;
   margin-bottom: 6px;
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(15px, 1.35vw, 19px);
-  line-height: 1.1;
-  letter-spacing: .01em;
+  font-family: Manrope, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(12px, 1vw, 13.5px);
+  line-height: 1.2;
+  letter-spacing: .1em;
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   transition: color .24s ease, transform .24s cubic-bezier(.22, 1, .36, 1);
@@ -2938,7 +2939,8 @@ blockquote, .quote {
     grid-row: 1;
     padding-bottom: 0;
     margin-bottom: 5px;
-    font-size: 15px;
+    font-size: 12px;
+    letter-spacing: .09em;
   }
   .fact-step-date::after {
     display: none;
@@ -3272,6 +3274,9 @@ blockquote, .quote {
 
 html, body {
   overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  text-size-adjust: 100%;
 }
 
 .explore-card:active h3, .mobile-nav a:active {
