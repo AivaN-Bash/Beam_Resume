@@ -247,7 +247,10 @@ export default function Home() {
 
       <section className="closing section">
         <p>CURRENTLY LOOKING FOR</p>
-        <h2>CUSTOMER SERVICE,<br/><em>SUPPORT OR JUNIOR TECH.</em></h2>
+        <h2>
+          CUSTOMER SERVICE,<br/>
+          <em>SUPPORT</em> <span className="closing-conj">OR</span> <em className="closing-tech">JUNIOR TECH.</em>
+        </h2>
         <Link className="button" to="/contact">Get in touch <Arrow/></Link>
       </section>
     </div>
