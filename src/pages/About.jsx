@@ -1,5 +1,6 @@
 import Page from "../components/Page";
 import DesertNeedleScene from "../components/DesertNeedleScene";
+import SignatureMark from "../components/SignatureMark";
 
 export default function About() {
   return (
@@ -13,7 +14,10 @@ export default function About() {
           <p>I have also worked front-of-house at a family restaurant. I learned to keep track of requests, help teammates, and stay friendly when several things needed attention at once.</p>
         </div>
       </div>
-      <blockquote className="quote">“Being new to something is not a weakness. It’s a reason to learn faster.”</blockquote>
+      <div className="about-signoff">
+        <blockquote className="quote">“Being new to something is not a weakness. It’s a reason to learn faster.”</blockquote>
+        <SignatureMark className="about-signature" holdMs={7000} />
+      </div>
     </Page>
   );
 }

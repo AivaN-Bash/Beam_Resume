@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Arrow from "../components/Arrow";
-import AsciiPortrait from "../components/AsciiPortrait";
 import ExploreAsciiCover from "../components/ExploreAsciiCover";
 import HarbourSkylineScene from "../components/HarbourSkylineScene";
+import SignatureMark from "../components/SignatureMark";
 import ViaductTrainScene from "../components/ViaductTrainScene";
+import WriteReveal from "../components/WriteReveal";
 import useBilingualToggle from "../components/useBilingualToggle";
 import useScrollParallax from "../components/useScrollParallax";
 import { projects, skillGroups } from "../data/portfolio";
@@ -192,7 +193,7 @@ export default function Home() {
             <div className="hero-actions">
               <Link className="button" to="/contact">Let’s talk <Arrow /></Link>
               <Link className="text-link" to="/projects">Explore my work <Arrow /></Link>
-              <AsciiPortrait className="hero-ascii" />
+              <SignatureMark className="hero-signature" caption="" holdMs={7000} />
             </div>
           </div>
 
@@ -234,7 +235,7 @@ export default function Home() {
       <section className="statement section">
         <div className="statement-layout">
           <div className="statement-copy">
-            <h2>Customer service experience with a <em>technical mindset.</em></h2>
+            <h2>Customer service experience with a <em><WriteReveal text="technical mindset." holdMs={7000} variant="ink" /></em></h2>
             <p className="large-copy">I have worked with customers in the United States and Thailand, and studied Computer Science at ABAC. I am comfortable explaining a process, keeping track of details, and learning the software behind the work.</p>
             <Link className="text-link" to="/about">Read my story <Arrow/></Link>
           </div>
@@ -323,12 +324,19 @@ export default function Home() {
       </section>
 
       <section className="closing section">
-        <p>CURRENTLY LOOKING FOR</p>
-        <h2>
-          CUSTOMER SERVICE,<br/>
-          <em>SUPPORT</em> <span className="closing-conj">OR</span> <em className="closing-tech">JUNIOR TECH.</em>
-        </h2>
-        <Link className="button" to="/contact">Get in touch <Arrow/></Link>
+        <div className="closing-layout">
+          <div className="closing-copy">
+            <p>CURRENTLY LOOKING FOR</p>
+            <h2>
+              CUSTOMER SERVICE,<br/>
+              <em>SUPPORT</em> <span className="closing-conj">OR</span> <em className="closing-tech">JUNIOR TECH.</em>
+            </h2>
+            <Link className="button" to="/contact">Get in touch <Arrow/></Link>
+          </div>
+          <div className="closing-sig">
+            <SignatureMark holdMs={7000} />
+          </div>
+        </div>
       </section>
     </div>
   );

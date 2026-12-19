@@ -878,16 +878,11 @@ h2 em {
   margin-top: 0;
 }
 
-.hero-actions .hero-ascii {
-  position: relative;
-  display: block;
-  flex: 0 0 72px;
-  width: 72px;
-  aspect-ratio: 4 / 3;
-  margin-left: -8px;
-  overflow: visible;
-  opacity: 1;
-  pointer-events: none;
+.hero-actions .hero-signature {
+  width: clamp(148px, 13.5vw, 184px);
+  margin: 0 0 0 4px;
+  gap: 0;
+  transform: translateY(3px);
 }
 
 .ascii-portrait canvas {
@@ -1652,6 +1647,24 @@ h2 em {
   margin: 0 -5vw;
   background: var(--deep-night);
   color: #fff;
+}
+
+.closing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+  align-items: end;
+  gap: clamp(var(--space-4), 4vw, var(--space-5));
+}
+
+.closing-copy {
+  min-width: 0;
+}
+
+.closing-sig {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-bottom: 6px;
 }
 
 .closing p {
@@ -2886,11 +2899,15 @@ blockquote, .quote {
     grid-template-columns: 1fr;
     gap: clamp(var(--space-3), 6vw, var(--space-4));
   }
-  .hero-actions .hero-ascii {
-    flex-basis: 54px;
-    width: 54px;
-    margin-left: -2px;
-    opacity: 1;
+  .hero-actions .hero-signature {
+    flex: 0 0 100%;
+    width: 100%;
+    align-items: flex-start;
+    margin: 4px 0 0;
+    transform: none;
+  }
+  .hero-actions .hero-signature .sig-svg {
+    width: clamp(172px, 50vw, 212px);
   }
   .skills-note {
     padding: var(--space-5) 5vw;
@@ -3216,11 +3233,8 @@ blockquote, .quote {
     height: 20px;
     margin-left: -5px;
   }
-  .hero-actions .hero-ascii {
-    flex-basis: 48px;
-    width: 48px;
-    margin-left: -2px;
-    opacity: 1;
+  .hero-actions .hero-signature .sig-svg {
+    width: 164px;
   }
 }
 
@@ -3329,6 +3343,182 @@ blockquote, .quote {
 @keyframes marquee-scroll {
   to {
     transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes write-caret-blink {
+  0%, 49% {
+    opacity: .9;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Progressive ink-writing & terminal-typing reveal (zero layout shift, 7s hold loop) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.write-reveal {
+  display: inline;
+}
+
+.write-reveal-visual {
+  display: inline;
+}
+
+.write-char {
+  position: relative;
+}
+
+.write-char.is-glyph {
+  display: inline-block;
+}
+
+.write-char.is-space {
+  display: inline;
+}
+
+.write-char.is-pending {
+  opacity: 0;
+}
+
+/* Editorial ink mode (Home statement emphasis) */
+.write-reveal-ink .write-char.is-glyph {
+  transition: opacity .28s cubic-bezier(.22, 1, .36, 1), transform .32s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform;
+}
+
+.write-reveal-ink .write-char.is-glyph.is-pending {
+  transform: translate3d(-2px, 3px, 0) scale(.97);
+}
+
+.write-reveal-ink .write-char.is-glyph.is-written {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.write-reveal-ink.is-fading .write-char {
+  opacity: 0;
+  transition: opacity .42s ease;
+}
+
+.write-reveal-ink .write-char.is-head::after {
+  content: "";
+  position: absolute;
+  top: .14em;
+  right: -.12em;
+  bottom: .08em;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--sand);
+  transform: skewX(-10deg);
+  pointer-events: none;
+}
+
+/* Terminal typing mode (inner-page ❯ cd ~/... prompt) */
+.write-reveal-terminal .write-char {
+  transition: opacity .08s linear;
+}
+
+.write-reveal-terminal .write-char.is-written {
+  opacity: 1;
+}
+
+.write-reveal-terminal.is-fading .write-char {
+  opacity: 0;
+  transition: opacity .36s ease;
+}
+
+.write-reveal-terminal .write-char.is-head::after {
+  content: "_";
+  position: absolute;
+  left: calc(100% + 2px);
+  bottom: 0;
+  color: #7ec699;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.write-reveal-terminal.is-holding .write-char.is-head::after {
+  animation: write-caret-blink 1.05s steps(1, end) infinite;
+}
+
+/* Hand-crafted calligraphic SVG signature mark (Home closing & About sign-off) */
+.sig-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: min(100%, 340px);
+  margin: 0;
+}
+
+.sig-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sig-ribbon-text {
+  font-family: 'Noto Sans Thai', 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  fill: var(--muted);
+}
+
+.sig-caption {
+  font: 500 10px/1.3 'DM Mono', monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+.about-signoff {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: clamp(44px, 6vw, 76px);
+}
+
+.page-01 .about-signoff .quote {
+  padding-bottom: clamp(22px, 3vw, 34px);
+}
+
+.about-signature {
+  width: min(100%, 320px);
+}
+
+@media (max-width: 960px) {
+  .closing-layout {
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 6vw, 44px);
+  }
+  .closing-sig {
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .closing-sig {
+    justify-content: center;
+    padding-top: 8px;
+  }
+  .sig-mark {
+    width: min(100%, 280px);
   }
 }
 
