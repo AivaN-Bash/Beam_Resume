@@ -1,19 +1,32 @@
 import { useEffect, useState } from "react";
 
-const TOTAL_DURATION_MS = 1180;
+const TOTAL_DURATION_MS = 1580;
+const STORAGE_KEY = "phawat_cutin_seen";
+
+function shouldPlayCutIn() {
+  if (typeof window === "undefined") return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    return window.sessionStorage.getItem(STORAGE_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
 
 /**
  * Atlus-inspired (Metaphor × Persona) twin-blade cut-in intro with Phawat's portrait
- * breaking cleanly above the caramel slash on the right, balanced across PC and mobile.
+ * breaking cleanly above the caramel slash on the right, played once per tab session.
  */
 export default function CutInLoader() {
-  const [active, setActive] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+  const [active, setActive] = useState(shouldPlayCutIn);
 
   useEffect(() => {
     if (!active) return undefined;
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, "1");
+    } catch {
+      // Ignore storage restrictions in private browsing modes.
+    }
     const timer = window.setTimeout(() => setActive(false), TOTAL_DURATION_MS);
     return () => window.clearTimeout(timer);
   }, [active]);
@@ -28,6 +41,7 @@ export default function CutInLoader() {
         {/* Top torn-blade band: warm caramel block slamming left → right */}
         <div className="cutin-blade cutin-blade-primary">
           <div className="cutin-blade-texture" />
+          <div className="cutin-blade-sheen" />
           <div className="cutin-blade-content">
             <span className="cutin-word-main">PHAWAT</span>
           </div>
