@@ -4720,10 +4720,10 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  width: min(100vw, 1340px);
+  width: min(94vw, 1280px);
   height: 100%;
   margin: 0 auto;
-  padding: 0 clamp(28px, 8vw, 110px);
+  padding: 0 clamp(24px, 5vw, 72px);
 }
 
 /* Gigantic, edge-cropped obsidian kinetic type bleeding inside the caramel blade */
@@ -4731,7 +4731,7 @@ html, body {
   font-family: 'Barlow Condensed', Impact, sans-serif;
   font-style: italic;
   font-weight: 800;
-  font-size: clamp(92px, 17.5vw, 224px);
+  font-size: clamp(92px, 16vw, 214px);
   line-height: .78;
   letter-spacing: -.01em;
   text-transform: uppercase;
@@ -4743,14 +4743,14 @@ html, body {
 
 .cutin-blade-content-sub {
   justify-content: flex-start;
-  gap: clamp(14px, 2.4vw, 28px);
-  padding-left: clamp(40px, 13vw, 210px);
+  gap: clamp(14px, 2vw, 24px);
+  padding-left: clamp(32px, 7.5vw, 118px);
 }
 
 .cutin-word-thai {
   font-family: 'Noto Sans Thai', Manrope, sans-serif;
   font-weight: 700;
-  font-size: clamp(24px, 4vw, 52px);
+  font-size: clamp(24px, 3.6vw, 48px);
   line-height: 1;
   color: #cf8d5c;
   white-space: nowrap;
@@ -4758,7 +4758,7 @@ html, body {
 
 .cutin-word-sep {
   display: inline-block;
-  width: clamp(22px, 3.6vw, 48px);
+  width: clamp(20px, 3vw, 42px);
   height: 2px;
   background: #e4c59e;
   transform: skewX(-28deg);
@@ -4769,7 +4769,7 @@ html, body {
   font-family: 'Barlow Condensed', Impact, sans-serif;
   font-style: italic;
   font-weight: 800;
-  font-size: clamp(32px, 5.4vw, 72px);
+  font-size: clamp(32px, 4.8vw, 66px);
   line-height: .88;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -4777,19 +4777,37 @@ html, body {
   white-space: nowrap;
 }
 
-/* Foreground diagonal shards + Metaphor diamond reticle breaking outside both bands */
-.cutin-foreground-slash {
+/* Upright pop-out character portrait anchored cleanly to the right of the twin slash */
+.cutin-character-track {
   position: absolute;
-  top: -54%;
-  left: 50%;
-  bottom: -54%;
+  inset: 0;
   z-index: 4;
-  width: min(92vw, 1240px);
-  height: 208%;
-  margin-left: calc(min(92vw, 1240px) * -0.5);
+  width: min(94vw, 1280px);
+  margin: 0 auto;
   pointer-events: none;
+}
+
+.cutin-character-mask {
+  position: absolute;
+  right: clamp(18px, 4vw, 64px);
+  bottom: 0;
+  width: clamp(330px, 34vw, 500px);
+  height: calc(100% + clamp(54px, 7vh, 88px));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
   will-change: transform, opacity;
-  animation: cutin-shards-slam 1.18s cubic-bezier(.16, 1, .3, 1) forwards;
+  animation: cutin-character-slam 1.18s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.cutin-character-img {
+  position: absolute;
+  top: -14%;
+  left: 50%;
+  width: 124%;
+  height: auto;
+  transform: translateX(-48%) rotate(4.5deg);
+  filter: contrast(1.05) drop-shadow(-14px 8px 0 rgba(1, 4, 14, .42));
 }
 
 @keyframes cutin-bg-fade {
@@ -4848,22 +4866,22 @@ html, body {
   100% { transform: scaleX(0) translate3d(100%, 0, 0); }
 }
 
-@keyframes cutin-shards-slam {
-  0%, 12% {
+@keyframes cutin-character-slam {
+  0%, 10% {
     opacity: 0;
-    transform: translate3d(18%, -12%, 0) scale(1.12);
+    transform: translate3d(96px, 14px, 0) scale(1.04);
   }
-  26% {
+  24% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
   70% {
     opacity: 1;
-    transform: translate3d(-0.6%, 0, 0) scale(1);
+    transform: translate3d(-6px, 0, 0) scale(1);
   }
-  96%, 100% {
+  98%, 100% {
     opacity: 0;
-    transform: translate3d(-22%, 10%, 0) scale(.94);
+    transform: translate3d(-110px, 0, 0) scale(.96);
   }
 }
 
@@ -4871,43 +4889,74 @@ html, body {
 @media (max-width: 800px) {
   .cutin-stage {
     width: 132vw;
-    transform: translate(-50%, -50%) rotate(-4deg);
+    transform: translate(-50%, -44%) rotate(-4deg);
   }
   .cutin-blade-primary {
-    height: clamp(82px, 14vh, 114px);
+    height: clamp(76px, 12.5vh, 108px);
   }
   .cutin-blade-secondary {
-    height: clamp(54px, 8.8vh, 72px);
+    height: clamp(50px, 8vh, 68px);
   }
   .cutin-blade-content {
     width: 100vw;
     justify-content: flex-start;
-    padding: 0 22px;
+    padding: 0 18px;
   }
   .cutin-word-main {
-    font-size: clamp(68px, 19vw, 108px);
+    font-size: clamp(60px, 16.5vw, 96px);
   }
   .cutin-blade-content-sub {
     justify-content: flex-start;
-    padding-left: 24px;
-    gap: 10px;
+    padding-left: 20px;
+    gap: 8px;
   }
   .cutin-word-thai {
-    font-size: clamp(19px, 5.4vw, 28px);
+    font-size: clamp(17px, 4.8vw, 26px);
   }
   .cutin-word-sep {
-    width: 14px;
+    width: 12px;
   }
   .cutin-word-last {
-    font-size: clamp(22px, 6.4vw, 34px);
+    font-size: clamp(20px, 5.6vw, 32px);
   }
-  .cutin-foreground-slash {
-    top: -48%;
-    left: 50%;
-    bottom: -48%;
-    width: 96vw;
-    height: 196%;
-    margin-left: -48vw;
+  .cutin-character-track {
+    width: 100vw;
+  }
+  .cutin-character-mask {
+    right: -6px;
+    bottom: 0;
+    width: clamp(176px, 44vw, 310px);
+    height: calc(100% + clamp(32px, 5vh, 56px));
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+  }
+  .cutin-character-img {
+    top: -44%;
+    height: 225%;
+    width: auto;
+    max-width: none;
+    transform: translateX(-48%) rotate(4deg);
+  }
+}
+
+@media (max-width: 360px) {
+  .cutin-word-main {
+    font-size: 52px;
+  }
+  .cutin-word-thai {
+    font-size: 15px;
+  }
+  .cutin-word-last {
+    font-size: 17px;
+  }
+  .cutin-character-mask {
+    right: -10px;
+    width: 156px;
+    height: calc(100% + 28px);
+  }
+  .cutin-character-img {
+    top: -44%;
+    height: 225%;
   }
 }
 

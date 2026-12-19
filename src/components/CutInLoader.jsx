@@ -3,9 +3,8 @@ import { useEffect, useState } from "react";
 const TOTAL_DURATION_MS = 1180;
 
 /**
- * Atlus-inspired (Metaphor × Persona) twin-blade typographic cut-in intro.
- * Pure stark color-blocking, jagged ink-tear silhouettes, and counter-sliding kinetic type
- * adapted to Phawat's nocturnal obsidian, warm caramel, and sunlit sand palette.
+ * Atlus-inspired (Metaphor × Persona) twin-blade cut-in intro with Phawat's portrait
+ * breaking cleanly above the caramel slash on the right, balanced across PC and mobile.
  */
 export default function CutInLoader() {
   const [active, setActive] = useState(() => {
@@ -34,10 +33,10 @@ export default function CutInLoader() {
           </div>
         </div>
 
-        {/* Diagonal razor cut divider flashing between the two bands */}
+        {/* Diagonal razor divider flashing between the two bands */}
         <div className="cutin-razor-line" />
 
-        {/* Lower torn-blade band: stark obsidian-sand block slamming right → left */}
+        {/* Lower torn-blade band: stark deep-slate block slamming right → left */}
         <div className="cutin-blade cutin-blade-secondary">
           <div className="cutin-blade-content cutin-blade-content-sub">
             <span className="cutin-word-thai">ภวัต</span>
@@ -46,39 +45,19 @@ export default function CutInLoader() {
           </div>
         </div>
 
-        {/* Frame-breaking foreground Atlus-style tapered blade shards & Metaphor diamond crest */}
-        <svg
-          className="cutin-foreground-slash"
-          viewBox="0 0 1200 420"
-          preserveAspectRatio="xMaxYMid meet"
-          fill="none"
-          aria-hidden="true"
-        >
-          {/* Tapered razor shards breaking cleanly past both bands (sharp needle tips, never box-clipped) */}
-          <polygon
-            className="cutin-shard cutin-shard-1"
-            points="1008,24 1068,8 880,398 848,412"
-            fill="#e4c59e"
-            fillOpacity="0.12"
-          />
-          <polygon
-            className="cutin-shard cutin-shard-2"
-            points="1028,14 1046,20 868,406 854,398"
-            fill="#e4c59e"
-          />
-          <polygon
-            className="cutin-shard cutin-shard-3"
-            points="1062,32 1072,38 906,386 898,380"
-            fill="#73c0d8"
-          />
-          {/* Metaphor-style sharp geometric diamond reticle */}
-          <g className="cutin-reticle" transform="translate(958 210)">
-            <polygon points="0,-54 54,0 0,54 -54,0" stroke="#01040e" strokeWidth="10" />
-            <polygon points="0,-54 54,0 0,54 -54,0" stroke="#e4c59e" strokeWidth="2.5" fill="#01040e" fillOpacity="0.92" />
-            <polygon points="0,-32 32,0 0,32 -32,0" stroke="#cf8d5c" strokeWidth="1.6" />
-            <polygon points="0,-9 9,0 0,9 -9,0" fill="#e4c59e" />
-          </g>
-        </svg>
+        {/* Upright pop-out portrait rising cleanly out of the twin slash on the right */}
+        <div className="cutin-character-track">
+          <div className="cutin-character-mask">
+            <img
+              className="cutin-character-img"
+              src={`${import.meta.env.BASE_URL}images/phawat-cutout.png`}
+              alt=""
+              width="600"
+              height="600"
+              decoding="async"
+            />
+          </div>
+        </div>
       </div>
     </div>
   );
