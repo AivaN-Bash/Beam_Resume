@@ -69,7 +69,7 @@ export default function SiteLayout({ children }) {
       <header className="nav" ref={headerRef}>
         <Link className="brand" to="/">
           <span className="brand-mark" aria-hidden="true">
-            <img src={`${import.meta.env.BASE_URL}pt-mark.svg`} alt="" width="36" height="36" />
+            <img src={`${import.meta.env.BASE_URL}pt-logo.svg`} alt="" width="36" height="36" />
           </span>
           <strong>PHAWAT<br/>TANAJIRANON</strong>
           <PuppyMascot />

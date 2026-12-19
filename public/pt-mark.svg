@@ -1,9 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title desc">
-  <title id="title">PT monogram</title>
-  <desc id="desc">A slate PT monogram with a caramel accent on a deep navy rounded square.</desc>
-  <rect width="192" height="192" rx="42" fill="#01040e"/>
-  <rect x="2" y="2" width="188" height="188" rx="40" fill="none" stroke="#b6815b" stroke-opacity=".45" stroke-width="4"/>
-  <path d="M42 51h70c25 0 39 13 39 33s-14 33-39 33H70v25H42V51Zm28 23v20h40c9 0 14-3 14-10s-5-10-14-10H70Z" fill="#d9e2e7"/>
-  <path d="M70 117h42c25 0 39-13 39-33 0-7-2-13-5-18 4 5 7 12 7 21 0 21-15 35-41 35H70v20H42v-5h28v-20Z" fill="#b6815b"/>
-  <circle cx="148" cy="148" r="10" fill="#b6815b"/>
+  <title id="title">Phawat Tanajiranon favicon</title>
+  <desc id="desc">High-contrast calligraphic P monogram with caramel swash and diamond spark on a deep nocturnal badge.</desc>
+  <defs>
+    <linearGradient id="fav-p" gradientUnits="userSpaceOnUse" x1="34" y1="28" x2="150" y2="148">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#f0d9bc"/>
+      <stop offset="100%" stop-color="#e09a64"/>
+    </linearGradient>
+    <linearGradient id="fav-swash" gradientUnits="userSpaceOnUse" x1="32" y1="158" x2="162" y2="144">
+      <stop offset="0%" stop-color="#73c0d8"/>
+      <stop offset="55%" stop-color="#e09a64"/>
+      <stop offset="100%" stop-color="#f0d9bc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp solid nocturnal badge so dark/light browser tabs never add a blurry halo -->
+  <rect width="192" height="192" rx="44" fill="#050814"/>
+  <rect x="4" y="4" width="184" height="184" rx="40" fill="none" stroke="#cf8d5c" stroke-opacity="0.55" stroke-width="6"/>
+
+  <!-- Bold high-contrast calligraphic P tuned specifically for 16px-32px tab clarity -->
+  <g fill="none" stroke="url(#fav-p)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 79 40 C 71 72, 62 104, 54 134" stroke-width="24"/>
+    <path d="M 38 64 C 49 28, 118 20, 142 44 C 158 61, 144 96, 100 99 C 84 100, 74 97, 70 93" stroke-width="22"/>
+  </g>
+
+  <!-- Bold baseline swash + bright diamond spark -->
+  <path d="M 36 160 C 76 149, 122 146, 158 151" fill="none" stroke="url(#fav-swash)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 146 102 Q 151 116 165 121 Q 151 126 146 140 Q 141 126 127 121 Q 141 116 146 102 Z" fill="#e09a64"/>
 </svg>

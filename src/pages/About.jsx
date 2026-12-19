@@ -16,7 +16,7 @@ export default function About() {
       </div>
       <div className="about-signoff">
         <blockquote className="quote">“Being new to something is not a weakness. It’s a reason to learn faster.”</blockquote>
-        <SignatureMark className="about-signature" holdMs={7000} />
+        <SignatureMark className="about-signature" />
       </div>
     </Page>
   );

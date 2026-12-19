@@ -118,6 +118,26 @@ export default function WriteReveal({
     return () => window.clearTimeout(timer);
   }, [phase, shown, total, chars, stepMs, holdMs, resetMs, pauseBeforeRewriteMs, reducedMotion, inView, pageVisible]);
 
+  const words = useMemo(() => {
+    const groups = [];
+    let currentWord = [];
+    chars.forEach((item, idx) => {
+      if (item.ch === " ") {
+        if (currentWord.length > 0) {
+          groups.push({ type: "word", items: currentWord });
+          currentWord = [];
+        }
+        groups.push({ type: "space", item, idx });
+      } else {
+        currentWord.push({ item, idx });
+      }
+    });
+    if (currentWord.length > 0) {
+      groups.push({ type: "word", items: currentWord });
+    }
+    return groups;
+  }, [chars]);
+
   if (reducedMotion) {
     return (
       <span ref={rootRef} className={`write-reveal write-reveal-${variant} is-static ${className}`.trim()}>
@@ -132,6 +152,29 @@ export default function WriteReveal({
   const isFading = phase === "fading";
   const isHolding = phase === "holding";
 
+  const renderChar = (item, idx) => {
+    const isVisible = idx < shown && !isFading;
+    const isHead = !isFading && (
+      (phase === "writing" && idx === headIndex) ||
+      (variant === "terminal" && isHolding && idx === total - 1)
+    );
+    const isSpace = item.ch === " ";
+    return (
+      <span
+        key={idx}
+        className={[
+          "write-char",
+          isSpace ? "is-space" : "is-glyph",
+          isVisible ? "is-written" : "is-pending",
+          isHead ? "is-head" : "",
+          item.className,
+        ].filter(Boolean).join(" ")}
+      >
+        {item.ch}
+      </span>
+    );
+  };
+
   return (
     <span
       ref={rootRef}
@@ -139,28 +182,15 @@ export default function WriteReveal({
     >
       <span className="sr-only">{fullText}</span>
       <span className="write-reveal-visual" aria-hidden="true">
-        {chars.map((item, idx) => {
-          const isVisible = idx < shown && !isFading;
-          const isHead = !isFading && (
-            (phase === "writing" && idx === headIndex) ||
-            (variant === "terminal" && isHolding && idx === total - 1)
-          );
-          const isSpace = item.ch === " ";
-          return (
-            <span
-              key={idx}
-              className={[
-                "write-char",
-                isSpace ? "is-space" : "is-glyph",
-                isVisible ? "is-written" : "is-pending",
-                isHead ? "is-head" : "",
-                item.className,
-              ].filter(Boolean).join(" ")}
-            >
-              {item.ch}
-            </span>
-          );
-        })}
+        {words.map((group, gIdx) => (
+          group.type === "space"
+            ? renderChar(group.item, group.idx)
+            : (
+              <span key={`w-${gIdx}`} className="write-word">
+                {group.items.map(({ item, idx }) => renderChar(item, idx))}
+              </span>
+            )
+        ))}
       </span>
     </span>
   );

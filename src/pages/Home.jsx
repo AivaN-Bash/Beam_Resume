@@ -193,7 +193,7 @@ export default function Home() {
             <div className="hero-actions">
               <Link className="button" to="/contact">Let’s talk <Arrow /></Link>
               <Link className="text-link" to="/projects">Explore my work <Arrow /></Link>
-              <SignatureMark className="hero-signature" caption="" holdMs={7000} />
+              <SignatureMark className="hero-signature" caption="" />
             </div>
           </div>
 
@@ -334,7 +334,7 @@ export default function Home() {
             <Link className="button" to="/contact">Get in touch <Arrow/></Link>
           </div>
           <div className="closing-sig">
-            <SignatureMark holdMs={7000} />
+            <SignatureMark />
           </div>
         </div>
       </section>

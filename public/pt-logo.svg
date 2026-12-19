@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-labelledby="title desc">
+  <title id="title">Phawat Tanajiranon monogram</title>
+  <desc id="desc">Frameless calligraphic P monogram with a sweeping cyan-caramel signature swash and 4-point diamond spark.</desc>
+  <defs>
+    <linearGradient id="p-ink" gradientUnits="userSpaceOnUse" x1="22" y1="22" x2="156" y2="156">
+      <stop offset="0%" stop-color="#e8eff3"/>
+      <stop offset="52%" stop-color="#e4c59e"/>
+      <stop offset="100%" stop-color="#cf8d5c"/>
+    </linearGradient>
+    <linearGradient id="swash-ink" gradientUnits="userSpaceOnUse" x1="20" y1="168" x2="170" y2="146">
+      <stop offset="0%" stop-color="#73c0d8"/>
+      <stop offset="52%" stop-color="#cf8d5c"/>
+      <stop offset="100%" stop-color="#e4c59e"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke="url(#p-ink)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 76 30 C 67 68, 58 104, 48 139" stroke-width="18"/>
+    <path d="M 28 58 C 41 18, 120 8, 148 36 C 167 56, 150 94, 100 98 C 82 99, 69 96, 65 91" stroke-width="17"/>
+  </g>
+  <path d="M 26 168 C 70 154, 124 150, 166 156" fill="none" stroke="url(#swash-ink)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 152 102 Q 156 116 170 120 Q 156 124 152 138 Q 148 124 134 120 Q 148 116 152 102 Z" fill="#cf8d5c"/>
+</svg>
