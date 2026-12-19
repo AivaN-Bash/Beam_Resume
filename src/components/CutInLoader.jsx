@@ -1,32 +1,23 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 const TOTAL_DURATION_MS = 1580;
-const STORAGE_KEY = "phawat_cutin_seen";
-
-function shouldPlayCutIn() {
-  if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  try {
-    return window.sessionStorage.getItem(STORAGE_KEY) !== "1";
-  } catch {
-    return true;
-  }
-}
 
 /**
  * Atlus-inspired (Metaphor × Persona) twin-blade cut-in intro with Phawat's portrait
- * breaking cleanly above the caramel slash on the right, played once per tab session.
+ * breaking cleanly above the caramel slash on the right. Plays on every load/reload of
+ * the main home page and never replays during in-app route transitions.
  */
 export default function CutInLoader() {
-  const [active, setActive] = useState(shouldPlayCutIn);
+  const { pathname } = useLocation();
+  const [active, setActive] = useState(() => {
+    if (typeof window === "undefined") return false;
+    if (pathname !== "/") return false;
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
 
   useEffect(() => {
     if (!active) return undefined;
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // Ignore storage restrictions in private browsing modes.
-    }
     const timer = window.setTimeout(() => setActive(false), TOTAL_DURATION_MS);
     return () => window.clearTimeout(timer);
   }, [active]);
