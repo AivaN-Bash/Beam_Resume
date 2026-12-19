@@ -4611,7 +4611,7 @@ html, body {
   }
 }
 
-/* ── 11. Atlus-Inspired (Metaphor × Persona) Kinetic Cut-In Intro ── */
+/* ── 11. Atlus-Inspired (Metaphor × Persona) Twin-Blade Cut-In Intro ── */
 .cutin-overlay {
   position: fixed;
   inset: 0;
@@ -4623,459 +4623,291 @@ html, body {
   contain: strict;
 }
 
-.cutin-shutter {
+.cutin-backdrop {
   position: fixed;
-  left: 0;
-  right: 0;
-  height: 52vh;
+  inset: 0;
   background: var(--paper, #01040e);
-  will-change: transform;
+  will-change: opacity;
+  animation: cutin-bg-fade 1.18s cubic-bezier(.76, 0, .24, 1) forwards;
 }
 
-.cutin-shutter-top {
-  top: 0;
-  border-bottom: 1px solid rgba(207, 141, 92, .22);
-  animation: cutin-shutter-up 1.28s cubic-bezier(.76, 0, .24, 1) forwards;
-}
-
-.cutin-shutter-bottom {
-  bottom: 0;
-  border-top: 1px solid rgba(115, 192, 216, .2);
-  animation: cutin-shutter-down 1.28s cubic-bezier(.76, 0, .24, 1) forwards;
-}
-
-.cutin-band-wrap {
-  position: relative;
+.cutin-stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
   z-index: 2;
-  width: 108vw;
-  transform: rotate(-2.8deg);
-  will-change: transform, opacity;
-  animation: cutin-band-lifecycle 1.28s cubic-bezier(.22, 1, .36, 1) forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 128vw;
+  transform: translate(-50%, -50%) rotate(-4.5deg);
 }
 
-.cutin-band {
+.cutin-blade {
   position: relative;
   width: 100%;
-  height: clamp(210px, 31vh, 300px);
   overflow: hidden;
-  background:
-    linear-gradient(108deg, #060b18 0%, #0a1222 46%, #13121a 78%, #070b14 100%);
-  border-top: 1px solid rgba(228, 197, 158, .35);
-  border-bottom: 1px solid rgba(115, 192, 216, .35);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, .72);
+  will-change: transform, opacity;
 }
 
-/* Subtle Atlus kinetic hatch + terminal dot matrix */
-.cutin-bg-grid {
+/* Primary top blade: bold warm caramel field with hand-cut jagged ink-tear top & bottom edges */
+.cutin-blade-primary {
+  height: clamp(104px, 17vh, 178px);
+  background: linear-gradient(100deg, #c78350 0%, #d99b6a 44%, #e4c59e 100%);
+  clip-path: polygon(
+    0% 18%, 7% 12%, 11% 16%, 24% 8%, 27% 13%, 44% 5%, 47% 10%,
+    63% 3%, 66% 9%, 82% 4%, 86% 8%, 100% 0%,
+    100% 88%, 92% 94%, 88% 89%, 73% 97%, 70% 91%, 52% 99%,
+    48% 93%, 31% 100%, 27% 94%, 12% 98%, 8% 93%, 0% 96%
+  );
+  animation: cutin-primary-slash 1.18s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+/* Raw monochrome graphic speed-lines inside the caramel band */
+.cutin-blade-texture {
   position: absolute;
   inset: 0;
-  opacity: .34;
-  background-image:
-    repeating-linear-gradient(
-      -52deg,
-      rgba(228, 197, 158, .08) 0 1px,
-      transparent 1px 18px
-    ),
-    radial-gradient(rgba(115, 192, 216, .22) 1px, transparent 1px);
-  background-size: auto, 22px 22px;
+  opacity: .16;
+  background-image: repeating-linear-gradient(
+    -68deg,
+    #01040e 0 2px,
+    transparent 2px 14px
+  );
   pointer-events: none;
 }
 
-/* Razor diagonal flash tearing across on entry */
-.cutin-slash-flash {
-  position: absolute;
-  inset: -20% -10%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(228, 197, 158, .06) 38%,
-    rgba(240, 227, 210, .42) 50%,
-    rgba(115, 192, 216, .16) 56%,
-    transparent 70%
-  );
-  transform: translate3d(-120%, 0, 0) skewX(-24deg);
-  will-change: transform;
-  animation: cutin-flash-sweep 1.28s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-
-/* Precision top caramel & bottom cyan chamfered accent rules */
-.cutin-edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  transform-origin: left center;
-  will-change: transform;
-}
-
-.cutin-edge-top {
-  top: 0;
-  background: linear-gradient(90deg, #cf8d5c 0%, #e4c59e 58%, transparent 100%);
-  animation: cutin-edge-in 1.28s cubic-bezier(.22, 1, .36, 1) forwards;
-}
-
-.cutin-edge-bottom {
-  bottom: 0;
-  transform-origin: right center;
-  background: linear-gradient(270deg, #73c0d8 0%, #7ec699 54%, transparent 100%);
-  animation: cutin-edge-in 1.28s cubic-bezier(.22, 1, .36, 1) forwards;
-}
-
-/* Dramatic Atlus upper-portrait cut-in on right-center (layered above outlined stamp) */
-.cutin-portrait-wrap {
-  position: absolute;
+/* Sharp obsidian gap & high-contrast razor streak between bands */
+.cutin-razor-line {
+  position: relative;
   z-index: 3;
-  top: 0;
-  right: clamp(12%, 17vw, 22%);
-  bottom: 0;
-  width: clamp(260px, 34vw, 460px);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
-  will-change: transform, opacity;
-  animation: cutin-portrait-slide 1.28s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-
-.cutin-portrait {
-  display: block;
   width: 100%;
-  height: 220%;
-  margin-top: -16%;
-  object-fit: cover;
-  object-position: 50% 10%;
-  filter: contrast(1.06) saturate(.94);
+  height: 6px;
+  margin: -3px 0;
+  background: #01040e;
+  box-shadow: 0 0 0 2px #01040e;
+  will-change: transform, opacity;
+  animation: cutin-razor-flash 1.18s cubic-bezier(.16, 1, .3, 1) forwards;
 }
 
-.cutin-inner {
+.cutin-razor-line::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #e4c59e 35%, #ffffff 55%, #73c0d8 80%, transparent 100%);
+  transform-origin: left center;
+  animation: cutin-streak-zip 1.18s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+/* Lower counter-sliding blade: stark deep-slate band with clean torn-ink silhouette */
+.cutin-blade-secondary {
+  height: clamp(66px, 10.5vh, 108px);
+  margin-top: 4px;
+  background: linear-gradient(95deg, #0b1120 0%, #0e1628 55%, #090e1a 100%);
+  clip-path: polygon(
+    0% 6%, 14% 0%, 17% 7%, 38% 1%, 41% 8%, 67% 0%, 71% 6%, 90% 1%, 100% 5%,
+    100% 92%, 86% 100%, 82% 93%, 59% 99%, 56% 92%, 33% 98%, 29% 92%, 10% 97%, 0% 90%
+  );
+  animation: cutin-secondary-slash 1.18s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.cutin-blade-content {
   position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: min(100vw, 1240px);
+  justify-content: flex-start;
+  width: min(100vw, 1340px);
   height: 100%;
   margin: 0 auto;
-  padding: 0 clamp(24px, 7vw, 84px);
-  transform: rotate(2.8deg);
+  padding: 0 clamp(28px, 8vw, 110px);
 }
 
-.cutin-copy {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  max-width: 56%;
-  will-change: transform, opacity;
-  animation: cutin-copy-snap 1.28s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-
-.cutin-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 500 clamp(10px, 1vw, 12px)/1 'DM Mono', monospace;
-  letter-spacing: .16em;
+/* Gigantic, edge-cropped obsidian kinetic type bleeding inside the caramel blade */
+.cutin-word-main {
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(92px, 17.5vw, 224px);
+  line-height: .78;
+  letter-spacing: -.01em;
   text-transform: uppercase;
-  color: #73c0d8;
+  color: #01040e;
+  text-shadow: 0.03em 0.03em 0 rgba(255, 255, 255, .28);
+  transform: translateY(4%);
+  white-space: nowrap;
 }
 
-.cutin-diamond {
+.cutin-blade-content-sub {
+  justify-content: flex-start;
+  gap: clamp(14px, 2.4vw, 28px);
+  padding-left: clamp(40px, 13vw, 210px);
+}
+
+.cutin-word-thai {
+  font-family: 'Noto Sans Thai', Manrope, sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 4vw, 52px);
+  line-height: 1;
+  color: #cf8d5c;
+  white-space: nowrap;
+}
+
+.cutin-word-sep {
   display: inline-block;
-  width: 7px;
-  height: 7px;
-  border: 1.5px solid #cf8d5c;
-  transform: rotate(45deg);
-}
-
-.cutin-prompt {
-  color: #7ec699;
-}
-
-.cutin-title-row {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(10px, 1.5vw, 18px);
-}
-
-.cutin-crest {
-  align-self: center;
-  width: clamp(32px, 4vw, 48px);
-  height: auto;
+  width: clamp(22px, 3.6vw, 48px);
+  height: 2px;
+  background: #e4c59e;
+  transform: skewX(-28deg);
   flex-shrink: 0;
 }
 
-.cutin-name {
+.cutin-word-last {
   font-family: 'Barlow Condensed', Impact, sans-serif;
   font-style: italic;
   font-weight: 800;
-  font-size: clamp(44px, 7.6vw, 96px);
-  line-height: .92;
-  letter-spacing: .02em;
+  font-size: clamp(32px, 5.4vw, 72px);
+  line-height: .88;
+  letter-spacing: .04em;
   text-transform: uppercase;
-  color: #f0e3d2;
-  text-shadow: 0.04em 0.04em 0 rgba(207, 141, 92, .45), 0 4px 18px rgba(1, 4, 14, .82);
+  color: #e4c59e;
+  white-space: nowrap;
 }
 
-.cutin-thai {
-  font-family: 'Noto Sans Thai', Manrope, sans-serif;
-  font-weight: 600;
-  font-size: clamp(20px, 3vw, 38px);
-  line-height: 1;
-  color: #cf8d5c;
-  text-shadow: 0 2px 12px rgba(1, 4, 14, .85);
-}
-
-.cutin-sub {
-  font: 500 clamp(9.5px, .95vw, 11.5px)/1.2 'DM Mono', monospace;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: rgba(217, 226, 231, .76);
-}
-
-/* Outlined kinetic Atlus graphic stamp layered behind portrait for authentic depth */
-.cutin-kinetic-stamp {
-  position: relative;
-  z-index: 1;
-  font-family: 'Barlow Condensed', Impact, sans-serif;
-  font-style: italic;
-  font-weight: 800;
-  font-size: clamp(68px, 10vw, 136px);
-  line-height: .84;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(228, 197, 158, .36);
-  transform: skewX(-6deg);
-  will-change: transform, opacity;
-  animation: cutin-stamp-snap 1.28s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-
-.cutin-sparks {
+/* Foreground diagonal shards + Metaphor diamond reticle breaking outside both bands */
+.cutin-foreground-slash {
   position: absolute;
-  top: 10%;
-  right: clamp(32%, 38vw, 44%);
+  top: -54%;
+  left: 50%;
+  bottom: -54%;
   z-index: 4;
-  width: clamp(82px, 11vw, 130px);
+  width: min(92vw, 1240px);
+  height: 208%;
+  margin-left: calc(min(92vw, 1240px) * -0.5);
+  pointer-events: none;
   will-change: transform, opacity;
-  animation: cutin-sparks-pop 1.28s cubic-bezier(.22, 1, .36, 1) forwards;
+  animation: cutin-shards-slam 1.18s cubic-bezier(.16, 1, .3, 1) forwards;
 }
 
-.cutin-sparks svg {
-  display: block;
-  width: 100%;
-  height: auto;
+@keyframes cutin-bg-fade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
-/* Metaphor precision graduated ruler meter along bottom of band */
-.cutin-meter {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 5;
-  height: 4px;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(228, 197, 158, .22) 0 1px,
-      transparent 1px 18px
-    );
-}
-
-.cutin-meter-fill {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, #73c0d8 0%, #cf8d5c 58%, #e4c59e 100%);
-  transform-origin: left center;
-  transform: scaleX(0);
-  will-change: transform;
-  animation: cutin-meter-run 1.28s cubic-bezier(.22, 1, .36, 1) forwards;
-}
-
-@keyframes cutin-shutter-up {
-  0%, 71% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(0, -104%, 0); }
-}
-
-@keyframes cutin-shutter-down {
-  0%, 71% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(0, 104%, 0); }
-}
-
-@keyframes cutin-band-lifecycle {
+@keyframes cutin-primary-slash {
   0% {
     opacity: 0;
-    transform: rotate(-2.8deg) scaleY(.04) translate3d(4%, 0, 0);
+    transform: translate3d(-108%, 0, 0);
   }
-  14% {
+  18% {
     opacity: 1;
-    transform: rotate(-2.8deg) scaleY(1) translate3d(0, 0, 0);
+    transform: translate3d(0%, 0, 0);
   }
-  72% {
+  70% {
     opacity: 1;
-    transform: rotate(-2.8deg) scaleY(1) translate3d(0, 0, 0);
-  }
-  92% {
-    opacity: 0;
-    transform: rotate(-2.8deg) scaleY(.05) translate3d(-5%, 0, 0);
+    transform: translate3d(1.2%, 0, 0);
   }
   100% {
     opacity: 0;
-    transform: rotate(-2.8deg) scaleY(0) translate3d(-8%, 0, 0);
+    transform: translate3d(112%, 0, 0);
   }
 }
 
-@keyframes cutin-flash-sweep {
-  0%, 5% { transform: translate3d(-120%, 0, 0) skewX(-24deg); opacity: 0; }
-  14% { opacity: 1; }
-  38% { transform: translate3d(130%, 0, 0) skewX(-24deg); opacity: 0; }
-  100% { transform: translate3d(130%, 0, 0) skewX(-24deg); opacity: 0; }
-}
-
-@keyframes cutin-edge-in {
-  0% { transform: scaleX(0); }
-  22%, 74% { transform: scaleX(1); }
-  100% { transform: scaleX(0); }
-}
-
-@keyframes cutin-portrait-slide {
-  0%, 8% {
+@keyframes cutin-secondary-slash {
+  0% {
     opacity: 0;
-    transform: translate3d(48px, 0, 0) scale(1.06);
+    transform: translate3d(108%, 0, 0);
   }
-  26%, 72% {
-    opacity: .96;
+  20% {
+    opacity: 1;
+    transform: translate3d(0%, 0, 0);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(-1.2%, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-112%, 0, 0);
+  }
+}
+
+@keyframes cutin-razor-flash {
+  0%, 10% { opacity: 0; }
+  18%, 72% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+
+@keyframes cutin-streak-zip {
+  0%, 8% { transform: scaleX(0) translate3d(-40%, 0, 0); }
+  26% { transform: scaleX(1) translate3d(0%, 0, 0); }
+  74% { transform: scaleX(1) translate3d(8%, 0, 0); }
+  100% { transform: scaleX(0) translate3d(100%, 0, 0); }
+}
+
+@keyframes cutin-shards-slam {
+  0%, 12% {
+    opacity: 0;
+    transform: translate3d(18%, -12%, 0) scale(1.12);
+  }
+  26% {
+    opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
-  92%, 100% {
-    opacity: 0;
-    transform: translate3d(-24px, 0, 0) scale(.98);
-  }
-}
-
-@keyframes cutin-copy-snap {
-  0%, 10% {
-    opacity: 0;
-    transform: translate3d(-34px, 0, 0);
-  }
-  26%, 72% {
+  70% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(-0.6%, 0, 0) scale(1);
   }
-  90%, 100% {
+  96%, 100% {
     opacity: 0;
-    transform: translate3d(18px, 0, 0);
+    transform: translate3d(-22%, 10%, 0) scale(.94);
   }
 }
 
-@keyframes cutin-stamp-snap {
-  0%, 14% {
-    opacity: 0;
-    transform: skewX(-6deg) translate3d(38px, 0, 0) scale(1.12);
-  }
-  30%, 72% {
-    opacity: 1;
-    transform: skewX(-6deg) translate3d(0, 0, 0) scale(1);
-  }
-  90%, 100% {
-    opacity: 0;
-    transform: skewX(-6deg) translate3d(-18px, 0, 0) scale(.96);
-  }
-}
-
-@keyframes cutin-sparks-pop {
-  0%, 16% {
-    opacity: 0;
-    transform: scale(.6) rotate(-14deg);
-  }
-  32%, 72% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-  90%, 100% {
-    opacity: 0;
-    transform: scale(.85) rotate(8deg);
-  }
-}
-
-@keyframes cutin-meter-run {
-  0%, 10% { transform: scaleX(0); }
-  70%, 100% { transform: scaleX(1); }
-}
-
-/* Mobile & Tablet Cut-In Composition */
+/* Mobile & Tablet Twin-Blade Cut-In Scaling */
 @media (max-width: 800px) {
-  .cutin-band-wrap {
-    width: 112vw;
-    transform: rotate(-2deg);
+  .cutin-stage {
+    width: 132vw;
+    transform: translate(-50%, -50%) rotate(-4deg);
   }
-  .cutin-band {
-    height: clamp(184px, 28vh, 232px);
+  .cutin-blade-primary {
+    height: clamp(82px, 14vh, 114px);
   }
-  .cutin-inner {
+  .cutin-blade-secondary {
+    height: clamp(54px, 8.8vh, 72px);
+  }
+  .cutin-blade-content {
     width: 100vw;
+    justify-content: flex-start;
     padding: 0 22px;
-    transform: rotate(2deg);
   }
-  .cutin-copy {
-    max-width: 68%;
-    gap: 5px;
+  .cutin-word-main {
+    font-size: clamp(68px, 19vw, 108px);
   }
-  .cutin-crest {
-    width: 28px;
+  .cutin-blade-content-sub {
+    justify-content: flex-start;
+    padding-left: 24px;
+    gap: 10px;
   }
-  .cutin-name {
-    font-size: clamp(36px, 11vw, 52px);
+  .cutin-word-thai {
+    font-size: clamp(19px, 5.4vw, 28px);
   }
-  .cutin-thai {
-    font-size: clamp(17px, 4.8vw, 24px);
+  .cutin-word-sep {
+    width: 14px;
   }
-  .cutin-sub {
-    font-size: 8.5px;
-    letter-spacing: .1em;
+  .cutin-word-last {
+    font-size: clamp(22px, 6.4vw, 34px);
   }
-  .cutin-portrait-wrap {
-    right: -1%;
-    width: 46%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 88%, transparent 100%);
-  }
-  .cutin-portrait {
-    height: 195%;
-    margin-top: -4%;
-    object-position: 52% 10%;
-  }
-  .cutin-kinetic-stamp {
-    display: none;
-  }
-  .cutin-sparks {
-    top: 10%;
-    right: 36%;
-    width: 68px;
-  }
-  @keyframes cutin-band-lifecycle {
-    0% {
-      opacity: 0;
-      transform: rotate(-2deg) scaleY(.04) translate3d(4%, 0, 0);
-    }
-    14% {
-      opacity: 1;
-      transform: rotate(-2deg) scaleY(1) translate3d(0, 0, 0);
-    }
-    72% {
-      opacity: 1;
-      transform: rotate(-2deg) scaleY(1) translate3d(0, 0, 0);
-    }
-    92% {
-      opacity: 0;
-      transform: rotate(-2deg) scaleY(.05) translate3d(-5%, 0, 0);
-    }
-    100% {
-      opacity: 0;
-      transform: rotate(-2deg) scaleY(0) translate3d(-8%, 0, 0);
-    }
+  .cutin-foreground-slash {
+    top: -48%;
+    left: 50%;
+    bottom: -48%;
+    width: 96vw;
+    height: 196%;
+    margin-left: -48vw;
   }
 }
 

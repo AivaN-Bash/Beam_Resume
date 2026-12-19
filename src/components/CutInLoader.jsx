@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 
-const TOTAL_DURATION_MS = 1280;
+const TOTAL_DURATION_MS = 1180;
 
 /**
- * Atlus-inspired (Metaphor × Persona) kinetic cut-in intro adapted to Phawat's palette.
- * Pure GPU-composited CSS choreography, non-blocking (pointer-events: none), and skipped
- * automatically when prefers-reduced-motion is enabled.
+ * Atlus-inspired (Metaphor × Persona) twin-blade typographic cut-in intro.
+ * Pure stark color-blocking, jagged ink-tear silhouettes, and counter-sliding kinetic type
+ * adapted to Phawat's nocturnal obsidian, warm caramel, and sunlit sand palette.
  */
 export default function CutInLoader() {
   const [active, setActive] = useState(() => {
@@ -23,67 +23,62 @@ export default function CutInLoader() {
 
   return (
     <div className="cutin-overlay" aria-hidden="true">
-      <div className="cutin-shutter cutin-shutter-top" />
-      <div className="cutin-shutter cutin-shutter-bottom" />
+      <div className="cutin-backdrop" />
 
-      <div className="cutin-band-wrap">
-        <div className="cutin-band">
-          <div className="cutin-bg-grid" />
-          <div className="cutin-slash-flash" />
-          <div className="cutin-edge cutin-edge-top" />
-          <div className="cutin-edge cutin-edge-bottom" />
-
-          <div className="cutin-portrait-wrap">
-            <img
-              className="cutin-portrait"
-              src={`${import.meta.env.BASE_URL}images/phawat-cutout.png`}
-              alt=""
-              width="480"
-              height="600"
-              decoding="async"
-            />
-          </div>
-
-          <div className="cutin-inner">
-            <div className="cutin-copy">
-              <div className="cutin-tag">
-                <span className="cutin-diamond" />
-                <span className="cutin-prompt">❯</span>
-                <span>INIT // PORTFOLIO</span>
-              </div>
-
-              <div className="cutin-title-row">
-                <img
-                  className="cutin-crest"
-                  src={`${import.meta.env.BASE_URL}pt-logo.svg`}
-                  alt=""
-                  width="42"
-                  height="42"
-                />
-                <span className="cutin-name">PHAWAT</span>
-                <span className="cutin-thai">ภวัต</span>
-              </div>
-
-              <div className="cutin-sub">CUSTOMER SERVICE · COMPUTER SCIENCE</div>
-            </div>
-
-            <div className="cutin-kinetic-stamp">
-              <span>READY</span>
-            </div>
-          </div>
-
-          <div className="cutin-sparks">
-            <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
-              <path d="M22 14 L25 22 L33 25 L25 28 L22 36 L19 28 L11 25 L19 22 Z" fill="#e4c59e" />
-              <path d="M96 48 L98 54 L104 56 L98 58 L96 64 L94 58 L88 56 L94 54 Z" fill="#73c0d8" />
-              <path d="M64 10 L65.5 14.5 L70 16 L65.5 17.5 L64 22 L62.5 17.5 L58 16 L62.5 14.5 Z" fill="#cf8d5c" />
-            </svg>
-          </div>
-
-          <div className="cutin-meter">
-            <div className="cutin-meter-fill" />
+      <div className="cutin-stage">
+        {/* Top torn-blade band: warm caramel block slamming left → right */}
+        <div className="cutin-blade cutin-blade-primary">
+          <div className="cutin-blade-texture" />
+          <div className="cutin-blade-content">
+            <span className="cutin-word-main">PHAWAT</span>
           </div>
         </div>
+
+        {/* Diagonal razor cut divider flashing between the two bands */}
+        <div className="cutin-razor-line" />
+
+        {/* Lower torn-blade band: stark obsidian-sand block slamming right → left */}
+        <div className="cutin-blade cutin-blade-secondary">
+          <div className="cutin-blade-content cutin-blade-content-sub">
+            <span className="cutin-word-thai">ภวัต</span>
+            <span className="cutin-word-sep" />
+            <span className="cutin-word-last">TANAJIRANON</span>
+          </div>
+        </div>
+
+        {/* Frame-breaking foreground Atlus-style tapered blade shards & Metaphor diamond crest */}
+        <svg
+          className="cutin-foreground-slash"
+          viewBox="0 0 1200 420"
+          preserveAspectRatio="xMaxYMid meet"
+          fill="none"
+          aria-hidden="true"
+        >
+          {/* Tapered razor shards breaking cleanly past both bands (sharp needle tips, never box-clipped) */}
+          <polygon
+            className="cutin-shard cutin-shard-1"
+            points="1008,24 1068,8 880,398 848,412"
+            fill="#e4c59e"
+            fillOpacity="0.12"
+          />
+          <polygon
+            className="cutin-shard cutin-shard-2"
+            points="1028,14 1046,20 868,406 854,398"
+            fill="#e4c59e"
+          />
+          <polygon
+            className="cutin-shard cutin-shard-3"
+            points="1062,32 1072,38 906,386 898,380"
+            fill="#73c0d8"
+          />
+          {/* Metaphor-style sharp geometric diamond reticle */}
+          <g className="cutin-reticle" transform="translate(958 210)">
+            <polygon points="0,-54 54,0 0,54 -54,0" stroke="#01040e" strokeWidth="10" />
+            <polygon points="0,-54 54,0 0,54 -54,0" stroke="#e4c59e" strokeWidth="2.5" fill="#01040e" fillOpacity="0.92" />
+            <polygon points="0,-32 32,0 0,32 -32,0" stroke="#cf8d5c" strokeWidth="1.6" />
+            <polygon points="0,-9 9,0 0,9 -9,0" fill="#e4c59e" />
+          </g>
+        </svg>
       </div>
     </div>
   );
