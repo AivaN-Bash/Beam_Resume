@@ -36,7 +36,9 @@ export default function Experience() {
               <span className="tag">EDUCATION</span>
             </div>
             <figure className="timeline-illustration timeline-illustration-code">
-              <CodeEditorScene />
+              <div className="timeline-art-stage">
+                <CodeEditorScene />
+              </div>
               <figcaption><span>CODE STUDY / 01</span><span>RATE LIMITER / TYPESCRIPT</span></figcaption>
             </figure>
           </div>
@@ -51,7 +53,9 @@ export default function Experience() {
               <span className="tag">WORK &amp; TRAVEL</span>
             </div>
             <figure className="timeline-illustration timeline-illustration-landscape timeline-illustration-flipped">
-              <GoldenGateScene />
+              <div className="timeline-art-stage">
+                <GoldenGateScene />
+              </div>
               <figcaption><span>LANDSCAPE STUDY / 02</span><span>BRIDGE · FOG</span></figcaption>
             </figure>
           </div>
@@ -66,7 +70,9 @@ export default function Experience() {
               <span className="tag">HOSPITALITY</span>
             </div>
             <figure className="timeline-illustration timeline-illustration-landscape">
-              <NeonCityScene />
+              <div className="timeline-art-stage">
+                <NeonCityScene />
+              </div>
               <figcaption><span>LANDSCAPE STUDY / 03</span><span>RAIN · NEON</span></figcaption>
             </figure>
           </div>

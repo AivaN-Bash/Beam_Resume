@@ -76,51 +76,53 @@ export default function createTaeohStudio(cols = 70, rows = 27) {
               ? "2"
               : "8";
 
-      const x = 3 + (state === "err" ? shake : 0);
+      const padX = 4;
+      const fieldW = cols - padX * 2;
+      const x = padX + (state === "err" ? shake : 0);
       g.text(x, y, label, state === "err" ? "5" : "1");
       if (i === 0 || i === 1) g.text(x + label.length + 1, y, "*", "5");
 
-      g.box(x, y + 1, 52, 3, bc, focus ? "ascii" : "rounded");
+      g.box(x, y + 1, fieldW, 3, bc, focus ? "ascii" : "rounded");
 
       if (i === 2) {
         g.text(x + 2, y + 2, val || "Select section...", val ? "0" : "7");
-        g.text(x + 48, y + 2, "▼", "1");
+        g.text(x + fieldW - 4, y + 2, "▼", "1");
       } else {
         g.text(x + 2, y + 2, val, "0");
       }
 
       if (focus && Math.floor(lt * 4) % 2 === 0 && i !== 2) {
-        g.set(x + 2 + val.length, y + 2, "▏", "3");
+        g.set(x + 2 + val.length, y + 2, "_", "3");
       }
-      if (state === "ok") g.text(x + 49, y + 2, "✓", "2");
+      if (state === "ok") g.text(x + fieldW - 3, y + 2, "✓", "2");
       if (state === "err") {
-        g.text(x + 49, y + 2, "!", "5");
+        g.text(x + fieldW - 3, y + 2, "!", "5");
         g.text(x + 2, y + 4, "✗ " + err, "5");
       }
     });
 
     const done = lt >= submit2;
     g.box(
-      3,
+      4,
       22,
       18,
       3,
       done ? "2" : "3",
       lt >= submit2 && lt < submit2 + 0.3 ? "ascii" : "rounded"
     );
-    g.text(6, 23, done ? "✓ Live" : "Publish", done ? "2" : "0");
+    g.text(7, 23, done ? "✓ Live" : "Publish", done ? "2" : "0");
 
     if (lt >= SUBMIT1 && !done) {
       const msg = errors
         ? `${errors} field${errors > 1 ? "s" : ""} need attention`
         : "Validated · ready to publish";
-      g.text(24, 23, (errors ? "▲ " : "✓ ") + msg, errors ? "4" : "2");
+      g.text(25, 23, (errors ? "▲ " : "✓ ") + msg, errors ? "4" : "2");
     }
     if (done) {
-      g.text(24, 23, "Synced to Neon Postgres & Vercel.", "1");
+      g.text(25, 23, "Synced to Neon Postgres & Vercel.", "1");
     }
 
-    g.text(3, rows - 2, "* required · JWT protected", "7");
+    g.text(4, rows - 2, "* required · JWT protected", "7");
     return g.frame();
   };
 }

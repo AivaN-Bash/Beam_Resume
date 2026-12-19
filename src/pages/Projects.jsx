@@ -59,7 +59,9 @@ export default function Projects() {
                 </div>
                 {Scene && (
                   <figure className="project-art-figure">
-                    <Scene />
+                    <div className="project-art-stage">
+                      <Scene />
+                    </div>
                     <figcaption><span>{art.caption}</span><span>{art.detail}</span></figcaption>
                   </figure>
                 )}
