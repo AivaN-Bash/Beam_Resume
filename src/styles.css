@@ -2553,16 +2553,6 @@ blockquote, .quote {
   letter-spacing: normal;
 }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: clamp(var(--space-4), 6vw, var(--space-6));
-  margin: 0 -5vw;
-  padding: var(--space-6) 5vw;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-}
-
 .contact-actions {
   display: flex;
   align-items: center;
@@ -2584,14 +2574,6 @@ blockquote, .quote {
   font-size: var(--font-body-size);
   line-height: 1.6;
   margin-bottom: 32px;
-}
-
-.contact-invitation {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(var(--space-4), 5vw, var(--space-6));
-  padding: var(--space-6) 0;
 }
 
 .placeholder-note {
@@ -2774,11 +2756,6 @@ blockquote, .quote {
   .mobile-nav a:last-child {
     border-bottom: 0;
   }
-  .mobile-nav .mobile-nav-index {
-    color: var(--accent);
-    font: 10px 'DM Mono', monospace;
-    letter-spacing: .05em;
-  }
   .mobile-nav .mobile-nav-label {
     min-width: 0;
   }
@@ -2905,7 +2882,7 @@ blockquote, .quote {
   .date-mark-slash {
     font-size: clamp(19px, 5.4vw, 23px);
   }
-  .statement, .split, .timeline-item, .skills-note, .contact-grid {
+  .statement, .split, .timeline-item, .skills-note {
     grid-template-columns: 1fr;
     gap: clamp(var(--space-3), 6vw, var(--space-4));
   }
@@ -2915,7 +2892,7 @@ blockquote, .quote {
     margin-left: -2px;
     opacity: 1;
   }
-  .skills-note, .contact-grid {
+  .skills-note {
     padding: var(--space-5) 5vw;
   }
   .section {
@@ -3124,11 +3101,6 @@ blockquote, .quote {
     border-left: 0;
     border-top: 1px solid var(--line);
     padding: var(--space-4) 0 0;
-  }
-  .contact-invitation {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-    padding: var(--space-5) 0;
   }
   .contact-chat-figure {
     width: 100%;
