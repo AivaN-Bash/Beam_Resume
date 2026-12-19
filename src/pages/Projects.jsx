@@ -23,16 +23,20 @@ const PROJECT_ART = {
 
 export default function Projects() {
   return (
-    <Page title={<>Things I’ve<br /><em>built.</em></>} thaiTitle={<>สิ่งที่ฉัน<br /><span>สร้างเอง</span></>} index="03">
+    <Page title={<>Things I’ve <em>built.</em></>} thaiTitle={<>สิ่งที่ฉัน <span>สร้างเอง</span></>} index="03">
       <div className="timeline">
         {projects.map((p) => {
           const art = PROJECT_ART[p.title];
           const Scene = art?.Scene;
+          const isLive = p.tag.includes("LIVE");
           return (
             <div className="timeline-item" key={p.title}>
-              <div className="time">{p.tag}</div>
               <div className={Scene ? "project-content project-content-featured" : "project-content"}>
                 <div className="project-copy">
+                  <div className="project-tag-badge">
+                    {isLive && <i className="project-live-dot" aria-hidden="true" />}
+                    <span>{p.tag}</span>
+                  </div>
                   <h2>{p.title}</h2>
                   <p>{p.desc}</p>
                   {(p.demoUrl || p.url) && (

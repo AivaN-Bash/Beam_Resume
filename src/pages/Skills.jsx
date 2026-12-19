@@ -4,11 +4,10 @@ import { skillGroups } from "../data/portfolio";
 
 export default function Skills() {
   return (
-    <Page title={<>Skills<br /><em>&amp; toolkit.</em></>} thaiTitle={<>ทักษะ<br /><span>และเครื่องมือ</span></>} index="04">
+    <Page title={<>Skills <span className="title-amp">&amp;</span> <em>toolkit.</em></>} thaiTitle={<>ทักษะ <span>และเครื่องมือ</span></>} index="04">
       <div className="skill-list">
-        {skillGroups.map(([name, skills], i) => (
+        {skillGroups.map(([name, skills]) => (
           <section className="skill-row" key={name}>
-            <span>0{i + 1}</span>
             <h2>{name}</h2>
             <div>
               {skills.map((s) => <span className="skill-pill" key={s}>{s}</span>)}
@@ -18,7 +17,16 @@ export default function Skills() {
       </div>
 
       <figure className="dns-resolver-figure">
-        <DnsResolverScene />
+        <div className="scene-term-bar" aria-hidden="true">
+          <span className="scene-term-left">
+            <span className="scene-term-prompt">❯</span>
+            <span>dig shop.example.dev +trace</span>
+          </span>
+          <span className="scene-term-shell">dns</span>
+        </div>
+        <div className="scene-term-body">
+          <DnsResolverScene />
+        </div>
         <figcaption><span>DNS QUERY / TRACE</span><span>CLIENT · AUTHORITATIVE</span></figcaption>
       </figure>
 

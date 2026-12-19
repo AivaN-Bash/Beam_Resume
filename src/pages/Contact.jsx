@@ -5,33 +5,48 @@ import { contactInfo } from "../data/portfolio";
 
 export default function Contact() {
   return (
-    <Page title={<>Let’s make<br /><em>contact.</em></>} thaiTitle={<>ติดต่อ<br /><span>ฉัน</span></>} index="05">
-      <div className="contact-grid">
-        <div>
-          <p className="large-copy">I am looking for work in customer service, hospitality, support, or junior tech. I have U.S. work experience, a TOEIC score of 810, and three years of Computer Science study at ABAC.</p>
-          <div className="contact-actions">
-            <a className="button" href={`mailto:${contactInfo.email}`}>Email me <Arrow /></a>
-            <a className="text-link" href={contactInfo.phoneHref}>{contactInfo.phoneDisplay} <Arrow /></a>
-          </div>
+    <Page title={<>Let’s make <em>contact.</em></>} thaiTitle={<>ติดต่อ <span>ฉัน</span></>} index="05">
+      <section className="contact-intro">
+        <p className="large-copy">I am looking for work in customer service, hospitality, support, or junior tech. I have U.S. work experience, a TOEIC score of 810, and three years of Computer Science study at ABAC.</p>
+        <div className="contact-actions">
+          <a className="button" href={`mailto:${contactInfo.email}`}>Email me <Arrow /></a>
+          <a className="text-link" href={contactInfo.phoneHref}>{contactInfo.phoneDisplay} <Arrow /></a>
         </div>
+      </section>
 
-        <div className="contact-details">
-          <span>EMAIL</span>
-          <p>{contactInfo.email}</p>
-          <span>LOCATION</span>
-          <p>{contactInfo.location}</p>
-          <span>OPEN TO</span>
-          <p>{contactInfo.openTo}</p>
-        </div>
-      </div>
-
-      <div className="contact-invitation">
+      <section className="contact-showcase">
         <figure className="contact-chat-figure" aria-label="An animated example conversation about work opportunities">
-          <ContactChatScene />
+          <div className="scene-term-bar" aria-hidden="true">
+            <span className="scene-term-left">
+              <span className="scene-term-prompt">●</span>
+              <span>direct-chat · phawat</span>
+            </span>
+            <span className="scene-term-shell">live</span>
+          </div>
+          <div className="scene-term-body">
+            <ContactChatScene />
+          </div>
           <figcaption><span>A QUICK INTRO</span><span>OPEN TO A CONVERSATION</span></figcaption>
         </figure>
-        <p className="placeholder-note">Have a role in mind? Send me a message. I am happy to tell you more about my experience.</p>
-      </div>
+
+        <div className="contact-side">
+          <dl className="contact-details">
+            <div className="contact-detail-row">
+              <dt>EMAIL</dt>
+              <dd>{contactInfo.email}</dd>
+            </div>
+            <div className="contact-detail-row">
+              <dt>LOCATION</dt>
+              <dd>{contactInfo.location}</dd>
+            </div>
+            <div className="contact-detail-row">
+              <dt>OPEN TO</dt>
+              <dd>{contactInfo.openTo}</dd>
+            </div>
+          </dl>
+          <p className="placeholder-note">Have a role in mind? Send me a message. I am happy to tell you more about my experience.</p>
+        </div>
+      </section>
     </Page>
   );
 }

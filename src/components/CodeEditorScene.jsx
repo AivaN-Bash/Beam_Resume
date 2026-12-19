@@ -139,7 +139,7 @@ function createEditorFrame() {
 
     grid.vline(WIDTH - 17, 3, HEIGHT - 4, "│", "8");
     const cursorY = top + currentLine - scroll;
-    if (currentLine < lines.length && Math.floor(localTime * 2.5) % 2 === 0) grid.set(7 + currentColumn, cursorY, "▌", "3");
+    if (currentLine < lines.length && Math.floor(localTime * 2.5) % 2 === 0) grid.set(7 + currentColumn, cursorY, "_", "3");
     grid.hline(1, WIDTH - 2, HEIGHT - 3, "─", "8");
     grid.text(2, HEIGHT - 2, "◆ main", "6");
     grid.text(10, HEIGHT - 2, "✓ 0 problems", "2");
@@ -170,7 +170,7 @@ export default function CodeEditorScene() {
       cellWidth={CELL_WIDTH}
       cellHeight={CELL_HEIGHT}
       frameInterval={FRAME_INTERVAL}
-      font='17px "DM Mono", monospace'
+      font='15.5px "DM Mono", monospace'
       createScene={createEditorFrame}
       createColorFor={createColorFor}
     />

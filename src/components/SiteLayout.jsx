@@ -109,9 +109,9 @@ export default function SiteLayout({ children }) {
           <Arrow />
         </Link>
         <nav id="mobile-navigation" className={`mobile-nav${menuOpen ? " is-open" : ""}`} aria-label="Mobile navigation" aria-hidden={!menuOpen}>
-          {nav.map(([label, path], index) => (
+          {nav.map(([label, path]) => (
             <NavLink key={path} to={path} end className={({ isActive }) => isActive ? "active" : ""} tabIndex={menuOpen ? 0 : -1}>
-              <span className="mobile-nav-index">0{index + 1}</span><span className="mobile-nav-label">{label}</span><Arrow />
+              <span className="mobile-nav-label">{label}</span><Arrow />
             </NavLink>
           ))}
         </nav>

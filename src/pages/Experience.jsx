@@ -3,12 +3,32 @@ import CodeEditorScene from "../components/CodeEditorScene";
 import GoldenGateScene from "../components/GoldenGateScene";
 import NeonCityScene from "../components/NeonCityScene";
 
+function DateMark({ primary, secondary, italicPrimary = false, place }) {
+  return (
+    <div className="time">
+      <div className="date-mark">
+        <div className="date-mark-line">
+          <span className={`date-mark-primary${italicPrimary ? " is-italic" : ""}`}>{primary}</span>
+          {secondary && (
+            <>
+              <span className="date-mark-slash" aria-hidden="true">/</span>
+              <span className="date-mark-secondary">{secondary}</span>
+            </>
+          )}
+        </div>
+        <span className="date-mark-rule" aria-hidden="true" />
+        <span className="date-mark-place">{place}</span>
+      </div>
+    </div>
+  );
+}
+
 export default function Experience() {
   return (
-    <Page title={<>Experience<br /><em>in motion.</em></>} thaiTitle={<>ประสบการณ์<br /><span>การทำงาน</span></>} index="02">
+    <Page title={<>Experience <em>in motion.</em></>} thaiTitle={<>ประสบการณ์ <span>การทำงาน</span></>} index="02">
       <div className="timeline">
         <div className="timeline-item timeline-item-education">
-          <div className="time">2021 — 2023<br /><small>ABAC · BANGNA</small></div>
+          <DateMark primary="2021" secondary="2023" place="ABAC · BANGNA" />
           <div className="timeline-entry-grid">
             <div className="timeline-entry-copy">
               <h2>Computer Science</h2>
@@ -23,7 +43,7 @@ export default function Experience() {
         </div>
 
         <div className="timeline-item">
-          <div className="time">MAR — JUN 2023<br /><small>USA</small></div>
+          <DateMark primary="Mar–Jun" secondary="2023" italicPrimary place="USA" />
           <div className="timeline-entry-grid">
             <div className="timeline-entry-copy">
               <h2>Dollywood Rental &amp; Retail</h2>
@@ -38,7 +58,7 @@ export default function Experience() {
         </div>
 
         <div className="timeline-item">
-          <div className="time">PART-TIME<br /><small>1 MONTH</small></div>
+          <DateMark primary="Part-Time" italicPrimary place="1 MONTH" />
           <div className="timeline-entry-grid">
             <div className="timeline-entry-copy">
               <h2>Family Restaurant</h2>

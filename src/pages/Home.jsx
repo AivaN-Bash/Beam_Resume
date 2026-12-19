@@ -2,10 +2,73 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Arrow from "../components/Arrow";
 import AsciiPortrait from "../components/AsciiPortrait";
+import ExploreAsciiCover from "../components/ExploreAsciiCover";
 import HarbourSkylineScene from "../components/HarbourSkylineScene";
 import ViaductTrainScene from "../components/ViaductTrainScene";
 import useBilingualToggle from "../components/useBilingualToggle";
 import useScrollParallax from "../components/useScrollParallax";
+import { projects, skillGroups } from "../data/portfolio";
+
+const exploreCards = [
+  {
+    to: "/experience",
+    path: "~/experience",
+    command: "cd experience",
+    title: "Experience",
+    desc: "Dollywood guest service, hospitality, and Computer Science at ABAC.",
+    meta: "USA · Thailand",
+    variant: "experience",
+  },
+  {
+    to: "/projects",
+    path: "~/projects",
+    command: "ls projects",
+    title: "Projects",
+    desc: "TAeOH, MONO/VAULT, Hall of Fame, hotel kiosk, and interactive tools.",
+    meta: `${projects.length} builds`,
+    variant: "projects",
+  },
+  {
+    to: "/skills",
+    path: "~/skills",
+    command: "cat skills",
+    title: "Skills",
+    desc: "Customer support, React, Java, Python, office suites, and English/Thai.",
+    meta: `${skillGroups.length} domains`,
+    variant: "skills",
+  },
+  {
+    to: "/contact",
+    path: "~/contact",
+    command: "ping contact",
+    title: "Contact",
+    desc: "Open to customer service, hospitality, support, or junior tech roles.",
+    meta: "Available now",
+    live: true,
+    variant: "contact",
+  },
+];
+
+const credentialMilestones = [
+  {
+    id: 1,
+    stamp: "2021 / 2023",
+    title: "Computer Science",
+    detail: "Three years at ABAC",
+  },
+  {
+    id: 2,
+    stamp: "Mar–Jun 2023",
+    title: "Dollywood · USA",
+    detail: "Rental and retail service",
+  },
+  {
+    id: 3,
+    stamp: "CEFR B2",
+    title: "TOEIC 810",
+    detail: "English · Verified score",
+  },
+];
 
 const marqueeItems = [
   "Customer service",
@@ -22,6 +85,7 @@ export default function Home() {
   const heroRef = useRef(null);
   const [showThaiName, pauseHandlers] = useBilingualToggle();
   const [portraitFailed, setPortraitFailed] = useState(false);
+  const [activeMilestone, setActiveMilestone] = useState(1);
   const portraitSrc = `${import.meta.env.BASE_URL}images/phawat-cutout.png`;
   useScrollParallax(heroRef);
 
@@ -30,7 +94,6 @@ export default function Home() {
       <section className="hero" ref={heroRef}>
         <HarbourSkylineScene />
         <div className="hero-topline">
-          <div className="eyebrow">PORTFOLIO / {new Date().getFullYear()}</div>
           <span className="hero-status"><i aria-hidden="true" /> AVAILABLE FOR WORK</span>
         </div>
 
@@ -46,7 +109,6 @@ export default function Home() {
             <div className="hero-intro">
               <p className="hero-lead">Customer service experience.<br/>A Computer Science foundation.</p>
               <div className="hero-note">
-                <span>01</span>
                 <p>TOEIC 810 · U.S. work experience · English and Thai.</p>
               </div>
             </div>
@@ -93,7 +155,6 @@ export default function Home() {
       </div>
 
       <section className="statement section">
-        <div className="section-label">01 / PROFILE</div>
         <div className="statement-layout">
           <div className="statement-copy">
             <h2>Customer service experience with a <em>technical mindset.</em></h2>
@@ -107,22 +168,80 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="fit-strip section">
-        <div className="section-label">02 / EVIDENCE</div>
-        <div className="fact-grid">
-          <div className="fact"><strong>TOEIC 810</strong><span>English · CEFR B2</span></div>
-          <div className="fact"><strong>DOLLYWOOD · USA</strong><span>Rental and retail service</span></div>
-          <div className="fact"><strong>COMPUTER SCIENCE</strong><span>Three years at ABAC</span></div>
-        </div>
+      <section className="fit-strip section" aria-label="Key milestones">
+        <ol className="fact-timeline">
+          {credentialMilestones.map((item, idx) => {
+            const isReached = idx <= activeMilestone;
+            const isActive = idx === activeMilestone;
+            const isSegmentDone = idx < activeMilestone;
+            return (
+              <li
+                key={item.id}
+                className={`fact-step${isReached ? " is-reached" : ""}${isActive ? " is-active" : ""}${isSegmentDone ? " is-segment-done" : ""}`}
+              >
+                <button
+                  type="button"
+                  className="fact-step-trigger"
+                  aria-current={isActive ? "step" : undefined}
+                  onMouseEnter={() => setActiveMilestone(idx)}
+                  onFocus={() => setActiveMilestone(idx)}
+                  onClick={() => setActiveMilestone(idx)}
+                >
+                  <span className="fact-step-date">{item.stamp}</span>
+                  <span className="fact-step-track" aria-hidden="true">
+                    <span className="fact-step-node" />
+                    <span className="fact-step-rail" />
+                  </span>
+                  <span className="fact-step-copy">
+                    <strong className="fact-step-title">{item.title}</strong>
+                    <span className="fact-step-desc">{item.detail}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
-      <section className="index-section section">
-        <div className="section-label">03 / INDEX</div>
-        <div className="index-list">
-          <Link to="/experience" className="index-link"><span>01</span><strong>Experience</strong><small>Dollywood, hospitality, and university</small><Arrow/></Link>
-          <Link to="/projects" className="index-link"><span>02</span><strong>Projects</strong><small>Hotel kiosk, bill estimator, chess, and this site</small><Arrow/></Link>
-          <Link to="/skills" className="index-link"><span>03</span><strong>Skills</strong><small>Software, office tools, and languages</small><Arrow/></Link>
-          <Link to="/contact" className="index-link"><span>04</span><strong>Contact</strong><small>Customer service, support, or junior tech</small><Arrow/></Link>
+      <section className="index-section section" aria-labelledby="explore-heading">
+        <div className="explore-header">
+          <h2 id="explore-heading">Explore <em>more.</em></h2>
+          <p className="explore-subtitle">Jump straight to experience, builds, skills, or contact.</p>
+        </div>
+        <div className="explore-grid">
+          {exploreCards.map((card) => (
+            <Link to={card.to} className="explore-card" key={card.to}>
+              <div className="term-bar" aria-hidden="true">
+                <span className="term-bar-left">
+                  <span className="term-prompt-mark">❯</span>
+                  <span className="term-path">{card.path}</span>
+                </span>
+                <span className="term-shell-tag">zsh</span>
+              </div>
+              <div className="explore-main">
+                <div className="explore-cover" aria-hidden="true">
+                  <ExploreAsciiCover variant={card.variant} />
+                </div>
+                <div className="explore-body">
+                  <span className="term-cmd" aria-hidden="true">
+                    <span className="term-cmd-prompt">$</span> {card.command}
+                  </span>
+                  <h3>{card.title}</h3>
+                  <p>{card.desc}</p>
+                </div>
+              </div>
+              <div className="term-footer">
+                <span className="explore-meta">
+                  {card.live && <i className="explore-live-dot" aria-hidden="true" />}
+                  {card.meta}
+                </span>
+                <span className="term-open" aria-hidden="true">
+                  <span>open</span>
+                  <Arrow />
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
