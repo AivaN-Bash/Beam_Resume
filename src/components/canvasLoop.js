@@ -1,16 +1,19 @@
 import { subscribeToCanvasPause } from "./canvasPause";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const COMPACT_VIEWPORT_QUERY = "(max-width: 800px)";
 
 /** Owns the shared visibility, pause, reduced-motion, and RAF lifecycle for a canvas scene. */
 export function startCanvasLoop(canvas, createRenderer, {
   frameInterval = 1000 / 12,
   threshold = 0.08,
   observe = true,
+  isBackdrop = false,
 } = {}) {
   if (!canvas) return () => {};
 
   const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
+  const compactViewport = window.matchMedia(COMPACT_VIEWPORT_QUERY);
   const canObserve = observe && typeof IntersectionObserver !== "undefined";
   let renderer = null;
   let animationFrame = 0;
@@ -21,6 +24,11 @@ export function startCanvasLoop(canvas, createRenderer, {
   let pagePaused = false;
   let mounted = true;
   let lastRenderedTime = 0;
+
+  function effectiveInterval() {
+    if (!compactViewport.matches) return frameInterval;
+    return Math.max(frameInterval, isBackdrop ? 200 : 1000 / 9);
+  }
 
   function staticTime() {
     if (typeof renderer?.staticTime === "function") return renderer.staticTime();
@@ -47,6 +55,7 @@ export function startCanvasLoop(canvas, createRenderer, {
   function stop() {
     if (animationFrame) window.cancelAnimationFrame(animationFrame);
     animationFrame = 0;
+    renderer?.pause?.();
     if (startedAt !== null) {
       elapsed += Math.max(0, (performance.now() - startedAt) / 1000);
       startedAt = null;
@@ -59,7 +68,7 @@ export function startCanvasLoop(canvas, createRenderer, {
       return;
     }
     if (startedAt === null) startedAt = timestamp;
-    if (timestamp - lastDraw >= frameInterval) {
+    if (timestamp - lastDraw >= effectiveInterval()) {
       lastDraw = timestamp;
       draw(elapsed + (timestamp - startedAt) / 1000);
     }

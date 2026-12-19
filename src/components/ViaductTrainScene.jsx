@@ -13,7 +13,7 @@ export default function ViaductTrainScene() {
       rows={108}
       cellWidth={8}
       cellHeight={8}
-      frameInterval={100}
+      frameInterval={125}
       font='10px "DM Mono", monospace'
       textAlign="left"
       textBaseline="bottom"

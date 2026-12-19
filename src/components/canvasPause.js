@@ -9,13 +9,13 @@ function setPaused(paused) {
   subscribers.forEach((subscriber) => subscriber(isPaused));
 }
 
-function handleScroll() {
+function handleScrollOrTouch() {
   setPaused(true);
   window.clearTimeout(resumeTimer);
   resumeTimer = window.setTimeout(() => {
     setPaused(document.visibilityState === "hidden");
     resumeTimer = 0;
-  }, 160);
+  }, 150);
 }
 
 function handleVisibilityChange() {
@@ -29,7 +29,8 @@ function handleVisibilityChange() {
 function startListening() {
   if (listening || typeof window === "undefined" || typeof document === "undefined") return;
   isPaused = document.visibilityState === "hidden";
-  window.addEventListener("scroll", handleScroll, { passive: true });
+  window.addEventListener("scroll", handleScrollOrTouch, { passive: true });
+  window.addEventListener("touchmove", handleScrollOrTouch, { passive: true });
   document.addEventListener("visibilitychange", handleVisibilityChange);
   listening = true;
 }
@@ -38,7 +39,8 @@ function stopListening() {
   if (!listening) return;
   window.clearTimeout(resumeTimer);
   resumeTimer = 0;
-  window.removeEventListener("scroll", handleScroll);
+  window.removeEventListener("scroll", handleScrollOrTouch);
+  window.removeEventListener("touchmove", handleScrollOrTouch);
   document.removeEventListener("visibilitychange", handleVisibilityChange);
   listening = false;
 }

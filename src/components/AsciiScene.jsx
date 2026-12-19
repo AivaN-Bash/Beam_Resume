@@ -26,8 +26,16 @@ export default function AsciiScene({
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return undefined;
 
-    setupCanvasSurface(canvas, context, columns * cellWidth, rows * cellHeight);
-    context.font = font;
+    const surfaceWidth = columns * cellWidth;
+    const surfaceHeight = rows * cellHeight;
+    const isBackdrop = surfaceWidth * surfaceHeight > 900000;
+    const isCompactViewport = window.matchMedia("(max-width: 800px)").matches;
+    const resolvedFont = !isBackdrop && isCompactViewport && !/^\s*(bold|[1-9]00)\b/.test(font)
+      ? `500 ${font}`
+      : font;
+
+    setupCanvasSurface(canvas, context, surfaceWidth, surfaceHeight);
+    context.font = resolvedFont;
     context.textAlign = textAlign;
     context.textBaseline = textBaseline;
 
@@ -52,10 +60,11 @@ export default function AsciiScene({
         draw: (time) => paintFrame(drawScene(time)),
         staticTime: drawScene.staticTime,
         duration: drawScene.duration,
+        pause: paintFrame.pause,
         invalidate: paintFrame.invalidate,
         dispose: paintFrame.dispose,
       };
-    }, { frameInterval, threshold });
+    }, { frameInterval, threshold, isBackdrop });
   }, [
     cellHeight,
     cellWidth,

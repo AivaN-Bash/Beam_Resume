@@ -15,7 +15,7 @@ export default function DesertNeedleScene() {
       rows={108}
       cellWidth={8}
       cellHeight={12}
-      frameInterval={1000 / 10}
+      frameInterval={1000 / 8}
       font='12px "DM Mono", monospace'
       threshold={0.05}
       createScene={createDesertNeedle}

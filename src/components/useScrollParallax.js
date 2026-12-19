@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-/** Move marked layers at different rates while their section scrolls past. */
+/** Move marked layers at different rates while their section scrolls past (zero scroll-time layout thrashing). */
 export default function useScrollParallax(sectionRef) {
   useEffect(() => {
     const section = sectionRef.current;
@@ -11,6 +11,8 @@ export default function useScrollParallax(sectionRef) {
     const layers = [...section.querySelectorAll("[data-scroll-parallax]")].map((element) => ({
       element,
       speed: clamp(Number(element.dataset.scrollParallax) || 0, 0, 70) / 100,
+      height: 0,
+      lastOffset: NaN,
     }));
     if (layers.length === 0) return undefined;
 
@@ -18,9 +20,22 @@ export default function useScrollParallax(sectionRef) {
     const compactScreen = window.matchMedia("(max-width: 800px)");
     let frameId = 0;
     let isVisible = typeof IntersectionObserver === "undefined";
+    let sectionHeight = 1;
+
+    function measure() {
+      sectionHeight = Math.max(section.offsetHeight, 1);
+      layers.forEach((layer) => {
+        layer.height = layer.element.clientHeight || sectionHeight;
+      });
+    }
 
     function reset() {
-      layers.forEach(({ element }) => element.style.setProperty("--scroll-parallax-y", "0px"));
+      layers.forEach((layer) => {
+        if (layer.lastOffset !== 0) {
+          layer.element.style.setProperty("--scroll-parallax-y", "0px");
+          layer.lastOffset = 0;
+        }
+      });
     }
 
     function update() {
@@ -32,13 +47,15 @@ export default function useScrollParallax(sectionRef) {
 
       const sectionTop = section.getBoundingClientRect().top;
       const distanceScrolled = Math.max(0, -sectionTop);
-      const progress = clamp(distanceScrolled / Math.max(section.offsetHeight, 1), 0, 1);
+      const progress = clamp(distanceScrolled / sectionHeight, 0, 1);
       const screenScale = compactScreen.matches ? 0.62 : 1;
 
-      layers.forEach(({ element, speed }) => {
-        const layerHeight = element.clientHeight || section.clientHeight;
-        const offset = progress * layerHeight * speed * screenScale;
-        element.style.setProperty("--scroll-parallax-y", `${offset.toFixed(2)}px`);
+      layers.forEach((layer) => {
+        const offset = Math.round(progress * layer.height * layer.speed * screenScale * 4) / 4;
+        if (offset !== layer.lastOffset) {
+          layer.element.style.setProperty("--scroll-parallax-y", `${offset}px`);
+          layer.lastOffset = offset;
+        }
       });
     }
 
@@ -46,6 +63,13 @@ export default function useScrollParallax(sectionRef) {
       if (!isVisible || reducedMotion.matches || frameId) return;
       frameId = window.requestAnimationFrame(update);
     }
+
+    function handleResize() {
+      measure();
+      scheduleUpdate();
+    }
+
+    measure();
 
     const observer = typeof IntersectionObserver === "undefined"
       ? null
@@ -60,7 +84,7 @@ export default function useScrollParallax(sectionRef) {
 
     observer?.observe(section);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
 
     function handleMotionPreferenceChange() {
       if (reducedMotion.matches) {
@@ -68,21 +92,22 @@ export default function useScrollParallax(sectionRef) {
         frameId = 0;
         reset();
       } else {
+        measure();
         scheduleUpdate();
       }
     }
 
     reducedMotion.addEventListener("change", handleMotionPreferenceChange);
-    compactScreen.addEventListener("change", scheduleUpdate);
+    compactScreen.addEventListener("change", handleResize);
     if (isVisible) scheduleUpdate();
 
     return () => {
       if (frameId) window.cancelAnimationFrame(frameId);
       observer?.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", handleResize);
       reducedMotion.removeEventListener("change", handleMotionPreferenceChange);
-      compactScreen.removeEventListener("change", scheduleUpdate);
+      compactScreen.removeEventListener("change", handleResize);
       reset();
     };
   }, [sectionRef]);

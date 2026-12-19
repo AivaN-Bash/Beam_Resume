@@ -111,21 +111,30 @@ export default function Home() {
     const mobileQuery = window.matchMedia("(max-width: 800px)");
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafId = 0;
+    let inView = true;
+    let lastSeg0 = "";
+    let lastSeg1 = "";
 
     const syncFromScroll = () => {
       rafId = 0;
       if (!mobileQuery.matches) {
-        el.style.removeProperty("--seg-0");
-        el.style.removeProperty("--seg-1");
+        if (lastSeg0 || lastSeg1) {
+          el.style.removeProperty("--seg-0");
+          el.style.removeProperty("--seg-1");
+          lastSeg0 = "";
+          lastSeg1 = "";
+        }
         return;
       }
       if (reducedQuery.matches) {
         el.style.setProperty("--seg-0", "1");
         el.style.setProperty("--seg-1", "1");
+        lastSeg0 = "1";
+        lastSeg1 = "1";
         setActiveMilestone(2);
         return;
       }
-      if (performance.now() < manualTimelineUntilRef.current) return;
+      if (!inView || performance.now() < manualTimelineUntilRef.current) return;
 
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
@@ -135,22 +144,40 @@ export default function Home() {
       const traveled = startY - rect.top;
       const progress = Math.min(1, Math.max(0, traveled / totalSpan));
 
-      const seg0 = Math.min(1, Math.max(0, progress * 2));
-      const seg1 = Math.min(1, Math.max(0, (progress - 0.5) * 2));
-      el.style.setProperty("--seg-0", seg0.toFixed(4));
-      el.style.setProperty("--seg-1", seg1.toFixed(4));
+      const seg0 = Math.min(1, Math.max(0, progress * 2)).toFixed(3);
+      const seg1 = Math.min(1, Math.max(0, (progress - 0.5) * 2)).toFixed(3);
+      if (seg0 !== lastSeg0) {
+        el.style.setProperty("--seg-0", seg0);
+        lastSeg0 = seg0;
+      }
+      if (seg1 !== lastSeg1) {
+        el.style.setProperty("--seg-1", seg1);
+        lastSeg1 = seg1;
+      }
 
       const nextActive = progress < 0.36 ? 0 : progress < 0.84 ? 1 : 2;
       setActiveMilestone((prev) => (prev === nextActive ? prev : nextActive));
     };
 
     const scheduleSync = () => {
+      if (!inView && mobileQuery.matches) return;
       if (reducedQuery.matches) {
         syncFromScroll();
         return;
       }
       if (!rafId) rafId = window.requestAnimationFrame(syncFromScroll);
     };
+
+    const observer = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(
+          (entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+            if (inView) scheduleSync();
+          },
+          { rootMargin: "120px 0px" },
+        )
+      : null;
+    observer?.observe(el);
 
     syncFromScroll();
     window.addEventListener("scroll", scheduleSync, { passive: true });
@@ -160,6 +187,7 @@ export default function Home() {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
       window.removeEventListener("scroll", scheduleSync);
       window.removeEventListener("resize", scheduleSync);
       mobileQuery.removeEventListener?.("change", scheduleSync);

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Link, Route, Routes } from "react-router-dom";
 import Arrow from "./components/Arrow";
+import CutInLoader from "./components/CutInLoader";
 import SiteLayout from "./components/SiteLayout";
 
 const About = lazy(() => import("./pages/About"));
@@ -22,18 +23,21 @@ function NotFound() {
 
 export default function App() {
   return (
-    <SiteLayout>
-      <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/experience" element={<Experience />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/skills" element={<Skills />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
-    </SiteLayout>
+    <>
+      <CutInLoader />
+      <SiteLayout>
+        <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/experience" element={<Experience />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/skills" element={<Skills />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </SiteLayout>
+    </>
   );
 }

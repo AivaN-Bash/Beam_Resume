@@ -243,8 +243,8 @@ a {
   border-radius: 999px;
   background: rgba(9, 10, 14, .92);
   background: color-mix(in srgb, var(--mist) 90%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 12px 36px rgb(0 0 0 / 24%);
   z-index: 10;
   transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
@@ -463,16 +463,15 @@ a {
   stroke-linecap: round;
   stroke-dasharray: 22 78;
   stroke-dashoffset: 0;
-  opacity: .78;
-  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--caramel) 82%, var(--sand))) drop-shadow(0 0 8px color-mix(in srgb, var(--caramel) 54%, transparent));
+  opacity: .84;
   animation: nav-frame-orbit 4.5s linear infinite;
-  transition: opacity .2s ease, filter .2s ease, stroke-width .2s ease;
+  transition: opacity .2s ease, stroke-width .2s ease;
 }
 
 .nav-cta:focus-visible, .nav-cta:active {
   transform: translateY(-1px);
   background: color-mix(in srgb, var(--caramel) 86%, var(--sand));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sand) 46%, var(--caramel)), 0 5px 20px color-mix(in srgb, var(--caramel) 34%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sand) 46%, var(--caramel)), 0 5px 18px color-mix(in srgb, var(--caramel) 32%, transparent);
 }
 
 .nav-cta:focus-visible {
@@ -483,19 +482,17 @@ a {
 .nav-cta:focus-visible .nav-cta-orbit-light, .nav-cta:active .nav-cta-orbit-light {
   opacity: 1;
   stroke-width: 2.5;
-  filter: drop-shadow(0 0 4px var(--sand)) drop-shadow(0 0 11px color-mix(in srgb, var(--caramel) 72%, transparent));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .nav-cta:hover {
     transform: translateY(-1px);
     background: color-mix(in srgb, var(--caramel) 86%, var(--sand));
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--sand) 46%, var(--caramel)), 0 5px 20px color-mix(in srgb, var(--caramel) 34%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--sand) 46%, var(--caramel)), 0 5px 18px color-mix(in srgb, var(--caramel) 32%, transparent);
   }
   .nav-cta:hover .nav-cta-orbit-light {
     opacity: 1;
     stroke-width: 2.5;
-    filter: drop-shadow(0 0 4px var(--sand)) drop-shadow(0 0 11px color-mix(in srgb, var(--caramel) 72%, transparent));
   }
 }
 
@@ -566,13 +563,13 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center 52%;
-  opacity: .29;
-  filter: saturate(.68);
+  opacity: .26;
   pointer-events: none;
 }
 
 .hero-skyline-canvas[data-scroll-parallax], .hero-heading-layer[data-scroll-parallax], .hero-portrait img[data-scroll-parallax] {
   transform: translate3d(0, var(--scroll-parallax-y, 0px), 0);
+  will-change: transform;
 }
 
 .hero-topline {
@@ -670,7 +667,6 @@ a {
   height: calc(100% - 34px);
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 18px 36px rgb(1 4 14 / 44%));
 }
 
 .hero-portrait figcaption {
@@ -1003,6 +999,9 @@ h2 em {
     grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 8px;
     padding: 6px 7px 6px 14px;
+    background: rgba(9, 10, 14, .95);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .nav .desktop-nav {
     display: none;
@@ -1259,10 +1258,10 @@ h2 em {
 .statement-art::before {
   position: absolute;
   z-index: 0;
-  inset: 12% 8%;
-  background: radial-gradient(ellipse, color-mix(in srgb, var(--caramel) 9%, transparent), transparent 70%);
+  inset: 8% 4%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--caramel) 9%, transparent), transparent 68%);
   content: "";
-  filter: blur(20px);
+  pointer-events: none;
 }
 
 .viaduct-train-canvas {
@@ -2275,7 +2274,6 @@ h2 em {
   object-fit: contain;
   object-position: center 46%;
   opacity: .56;
-  filter: saturate(.9);
   pointer-events: none;
 }
 
@@ -2298,7 +2296,6 @@ h2 em {
     object-fit: contain;
     object-position: center 48%;
     opacity: .72;
-    filter: saturate(.95);
   }
 }
 
@@ -3133,7 +3130,7 @@ blockquote, .quote {
     gap: 18px;
   }
   .page-02 .timeline-illustration-code {
-    padding: 10px;
+    padding: 6px 6px 8px;
     border-radius: 6px;
   }
   .date-mark {
@@ -3697,7 +3694,6 @@ blockquote, .quote {
 /* Editorial ink mode (Home statement emphasis) */
 .write-reveal-ink .write-char.is-glyph {
   transition: opacity .28s cubic-bezier(.22, 1, .36, 1), transform .32s cubic-bezier(.22, 1, .36, 1);
-  will-change: opacity, transform;
 }
 
 .write-reveal-ink .write-char.is-glyph.is-pending {
@@ -3910,6 +3906,25 @@ blockquote, .quote {
   text-transform: uppercase;
   color: var(--muted);
   text-align: center;
+}
+
+/* Paint & layout containment keeps card/canvas repaints isolated during scroll & hover */
+.explore-card,
+.timeline-item,
+.skill-row,
+.project-art-figure,
+.dns-resolver-figure,
+.contact-chat-figure,
+.sig-mark {
+  contain: layout style paint;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-skyline-canvas[data-scroll-parallax],
+  .hero-heading-layer[data-scroll-parallax],
+  .hero-portrait img[data-scroll-parallax] {
+    will-change: auto;
+  }
 }
 
 .about-signoff {
@@ -4515,6 +4530,19 @@ html, body {
   }
   .page-03 .project-art-figure {
     justify-self: center;
+    padding: 8px 6px 8px;
+  }
+  .page-03 .project-art-stage {
+    aspect-ratio: 16 / 9;
+  }
+  .page-03 .project-art-figure figcaption,
+  .page-02 .timeline-illustration figcaption,
+  .page-04 .dns-resolver-figure figcaption,
+  .page-05 .contact-chat-figure figcaption {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    font-size: 8.5px;
+    padding-inline: 4px;
   }
   .page-03 .projects-cta {
     text-align: center;
@@ -4579,6 +4607,480 @@ html, body {
     font-size: 17px;
   }
   .scene-term-body {
-    padding: 8px 10px;
+    padding: 8px 6px;
+  }
+}
+
+/* ── 11. Atlus-Inspired (Metaphor × Persona) Kinetic Cut-In Intro ── */
+.cutin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.cutin-shutter {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 52vh;
+  background: var(--paper, #01040e);
+  will-change: transform;
+}
+
+.cutin-shutter-top {
+  top: 0;
+  border-bottom: 1px solid rgba(207, 141, 92, .22);
+  animation: cutin-shutter-up 1.28s cubic-bezier(.76, 0, .24, 1) forwards;
+}
+
+.cutin-shutter-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(115, 192, 216, .2);
+  animation: cutin-shutter-down 1.28s cubic-bezier(.76, 0, .24, 1) forwards;
+}
+
+.cutin-band-wrap {
+  position: relative;
+  z-index: 2;
+  width: 108vw;
+  transform: rotate(-2.8deg);
+  will-change: transform, opacity;
+  animation: cutin-band-lifecycle 1.28s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.cutin-band {
+  position: relative;
+  width: 100%;
+  height: clamp(210px, 31vh, 300px);
+  overflow: hidden;
+  background:
+    linear-gradient(108deg, #060b18 0%, #0a1222 46%, #13121a 78%, #070b14 100%);
+  border-top: 1px solid rgba(228, 197, 158, .35);
+  border-bottom: 1px solid rgba(115, 192, 216, .35);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .72);
+}
+
+/* Subtle Atlus kinetic hatch + terminal dot matrix */
+.cutin-bg-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .34;
+  background-image:
+    repeating-linear-gradient(
+      -52deg,
+      rgba(228, 197, 158, .08) 0 1px,
+      transparent 1px 18px
+    ),
+    radial-gradient(rgba(115, 192, 216, .22) 1px, transparent 1px);
+  background-size: auto, 22px 22px;
+  pointer-events: none;
+}
+
+/* Razor diagonal flash tearing across on entry */
+.cutin-slash-flash {
+  position: absolute;
+  inset: -20% -10%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(228, 197, 158, .06) 38%,
+    rgba(240, 227, 210, .42) 50%,
+    rgba(115, 192, 216, .16) 56%,
+    transparent 70%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-24deg);
+  will-change: transform;
+  animation: cutin-flash-sweep 1.28s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+/* Precision top caramel & bottom cyan chamfered accent rules */
+.cutin-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.cutin-edge-top {
+  top: 0;
+  background: linear-gradient(90deg, #cf8d5c 0%, #e4c59e 58%, transparent 100%);
+  animation: cutin-edge-in 1.28s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.cutin-edge-bottom {
+  bottom: 0;
+  transform-origin: right center;
+  background: linear-gradient(270deg, #73c0d8 0%, #7ec699 54%, transparent 100%);
+  animation: cutin-edge-in 1.28s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+/* Dramatic Atlus upper-portrait cut-in on right-center (layered above outlined stamp) */
+.cutin-portrait-wrap {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: clamp(12%, 17vw, 22%);
+  bottom: 0;
+  width: clamp(260px, 34vw, 460px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
+  will-change: transform, opacity;
+  animation: cutin-portrait-slide 1.28s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.cutin-portrait {
+  display: block;
+  width: 100%;
+  height: 220%;
+  margin-top: -16%;
+  object-fit: cover;
+  object-position: 50% 10%;
+  filter: contrast(1.06) saturate(.94);
+}
+
+.cutin-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100vw, 1240px);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 7vw, 84px);
+  transform: rotate(2.8deg);
+}
+
+.cutin-copy {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 56%;
+  will-change: transform, opacity;
+  animation: cutin-copy-snap 1.28s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.cutin-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 clamp(10px, 1vw, 12px)/1 'DM Mono', monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #73c0d8;
+}
+
+.cutin-diamond {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #cf8d5c;
+  transform: rotate(45deg);
+}
+
+.cutin-prompt {
+  color: #7ec699;
+}
+
+.cutin-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(10px, 1.5vw, 18px);
+}
+
+.cutin-crest {
+  align-self: center;
+  width: clamp(32px, 4vw, 48px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.cutin-name {
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(44px, 7.6vw, 96px);
+  line-height: .92;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: #f0e3d2;
+  text-shadow: 0.04em 0.04em 0 rgba(207, 141, 92, .45), 0 4px 18px rgba(1, 4, 14, .82);
+}
+
+.cutin-thai {
+  font-family: 'Noto Sans Thai', Manrope, sans-serif;
+  font-weight: 600;
+  font-size: clamp(20px, 3vw, 38px);
+  line-height: 1;
+  color: #cf8d5c;
+  text-shadow: 0 2px 12px rgba(1, 4, 14, .85);
+}
+
+.cutin-sub {
+  font: 500 clamp(9.5px, .95vw, 11.5px)/1.2 'DM Mono', monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(217, 226, 231, .76);
+}
+
+/* Outlined kinetic Atlus graphic stamp layered behind portrait for authentic depth */
+.cutin-kinetic-stamp {
+  position: relative;
+  z-index: 1;
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(68px, 10vw, 136px);
+  line-height: .84;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(228, 197, 158, .36);
+  transform: skewX(-6deg);
+  will-change: transform, opacity;
+  animation: cutin-stamp-snap 1.28s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.cutin-sparks {
+  position: absolute;
+  top: 10%;
+  right: clamp(32%, 38vw, 44%);
+  z-index: 4;
+  width: clamp(82px, 11vw, 130px);
+  will-change: transform, opacity;
+  animation: cutin-sparks-pop 1.28s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.cutin-sparks svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Metaphor precision graduated ruler meter along bottom of band */
+.cutin-meter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  height: 4px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(228, 197, 158, .22) 0 1px,
+      transparent 1px 18px
+    );
+}
+
+.cutin-meter-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #73c0d8 0%, #cf8d5c 58%, #e4c59e 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  animation: cutin-meter-run 1.28s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+@keyframes cutin-shutter-up {
+  0%, 71% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -104%, 0); }
+}
+
+@keyframes cutin-shutter-down {
+  0%, 71% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, 104%, 0); }
+}
+
+@keyframes cutin-band-lifecycle {
+  0% {
+    opacity: 0;
+    transform: rotate(-2.8deg) scaleY(.04) translate3d(4%, 0, 0);
+  }
+  14% {
+    opacity: 1;
+    transform: rotate(-2.8deg) scaleY(1) translate3d(0, 0, 0);
+  }
+  72% {
+    opacity: 1;
+    transform: rotate(-2.8deg) scaleY(1) translate3d(0, 0, 0);
+  }
+  92% {
+    opacity: 0;
+    transform: rotate(-2.8deg) scaleY(.05) translate3d(-5%, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-2.8deg) scaleY(0) translate3d(-8%, 0, 0);
+  }
+}
+
+@keyframes cutin-flash-sweep {
+  0%, 5% { transform: translate3d(-120%, 0, 0) skewX(-24deg); opacity: 0; }
+  14% { opacity: 1; }
+  38% { transform: translate3d(130%, 0, 0) skewX(-24deg); opacity: 0; }
+  100% { transform: translate3d(130%, 0, 0) skewX(-24deg); opacity: 0; }
+}
+
+@keyframes cutin-edge-in {
+  0% { transform: scaleX(0); }
+  22%, 74% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+@keyframes cutin-portrait-slide {
+  0%, 8% {
+    opacity: 0;
+    transform: translate3d(48px, 0, 0) scale(1.06);
+  }
+  26%, 72% {
+    opacity: .96;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0) scale(.98);
+  }
+}
+
+@keyframes cutin-copy-snap {
+  0%, 10% {
+    opacity: 0;
+    transform: translate3d(-34px, 0, 0);
+  }
+  26%, 72% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+}
+
+@keyframes cutin-stamp-snap {
+  0%, 14% {
+    opacity: 0;
+    transform: skewX(-6deg) translate3d(38px, 0, 0) scale(1.12);
+  }
+  30%, 72% {
+    opacity: 1;
+    transform: skewX(-6deg) translate3d(0, 0, 0) scale(1);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: skewX(-6deg) translate3d(-18px, 0, 0) scale(.96);
+  }
+}
+
+@keyframes cutin-sparks-pop {
+  0%, 16% {
+    opacity: 0;
+    transform: scale(.6) rotate(-14deg);
+  }
+  32%, 72% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: scale(.85) rotate(8deg);
+  }
+}
+
+@keyframes cutin-meter-run {
+  0%, 10% { transform: scaleX(0); }
+  70%, 100% { transform: scaleX(1); }
+}
+
+/* Mobile & Tablet Cut-In Composition */
+@media (max-width: 800px) {
+  .cutin-band-wrap {
+    width: 112vw;
+    transform: rotate(-2deg);
+  }
+  .cutin-band {
+    height: clamp(184px, 28vh, 232px);
+  }
+  .cutin-inner {
+    width: 100vw;
+    padding: 0 22px;
+    transform: rotate(2deg);
+  }
+  .cutin-copy {
+    max-width: 68%;
+    gap: 5px;
+  }
+  .cutin-crest {
+    width: 28px;
+  }
+  .cutin-name {
+    font-size: clamp(36px, 11vw, 52px);
+  }
+  .cutin-thai {
+    font-size: clamp(17px, 4.8vw, 24px);
+  }
+  .cutin-sub {
+    font-size: 8.5px;
+    letter-spacing: .1em;
+  }
+  .cutin-portrait-wrap {
+    right: -1%;
+    width: 46%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 24%, #000 88%, transparent 100%);
+  }
+  .cutin-portrait {
+    height: 195%;
+    margin-top: -4%;
+    object-position: 52% 10%;
+  }
+  .cutin-kinetic-stamp {
+    display: none;
+  }
+  .cutin-sparks {
+    top: 10%;
+    right: 36%;
+    width: 68px;
+  }
+  @keyframes cutin-band-lifecycle {
+    0% {
+      opacity: 0;
+      transform: rotate(-2deg) scaleY(.04) translate3d(4%, 0, 0);
+    }
+    14% {
+      opacity: 1;
+      transform: rotate(-2deg) scaleY(1) translate3d(0, 0, 0);
+    }
+    72% {
+      opacity: 1;
+      transform: rotate(-2deg) scaleY(1) translate3d(0, 0, 0);
+    }
+    92% {
+      opacity: 0;
+      transform: rotate(-2deg) scaleY(.05) translate3d(-5%, 0, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(-2deg) scaleY(0) translate3d(-8%, 0, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cutin-overlay {
+    display: none !important;
   }
 }

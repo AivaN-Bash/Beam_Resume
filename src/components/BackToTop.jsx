@@ -31,33 +31,57 @@ export default function BackToTop() {
 
   useEffect(() => {
     let animationFrame = 0;
+    let scrollableHeight = 0;
+    let lastOffset = -1;
+
+    function measureHeight() {
+      const documentHeight = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight,
+      );
+      scrollableHeight = Math.max(0, documentHeight - window.innerHeight);
+    }
+
+    function applyProgress() {
+      const progress = scrollableHeight > 0
+        ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+        : 0;
+      const offset = Math.round(PROGRESS_RING_LENGTH * (1 - progress) * 2) / 2;
+
+      if (offset !== lastOffset) {
+        lastOffset = offset;
+        progressRingRef.current?.setAttribute("stroke-dashoffset", String(offset));
+      }
+    }
 
     function updateProgress() {
       if (animationFrame) return;
 
       animationFrame = window.requestAnimationFrame(() => {
         animationFrame = 0;
-        const documentHeight = Math.max(
-          document.documentElement.scrollHeight,
-          document.body.scrollHeight
-        );
-        const scrollableHeight = documentHeight - window.innerHeight;
-        const progress = scrollableHeight > 0
-          ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
-          : 0;
-        const offset = PROGRESS_RING_LENGTH * (1 - progress);
-
-        progressRingRef.current?.setAttribute("stroke-dashoffset", offset.toFixed(2));
+        applyProgress();
       });
     }
 
+    function handleResize() {
+      measureHeight();
+      applyProgress();
+    }
+
+    measureHeight();
+    applyProgress();
+    const resizeObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(handleResize)
+      : null;
+    resizeObserver?.observe(document.documentElement);
+
     window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress, { passive: true });
-    updateProgress();
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
+      resizeObserver?.disconnect();
       window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener("resize", handleResize);
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
     };
   }, []);

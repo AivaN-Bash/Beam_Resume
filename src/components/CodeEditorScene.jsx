@@ -1,8 +1,12 @@
+import { useCallback } from "react";
 import AsciiGrid from "./AsciiGrid";
 import AsciiScene from "./AsciiScene";
+import useCompactViewport from "./useCompactViewport";
 
-const WIDTH = 86;
-const HEIGHT = 30;
+const DESKTOP_WIDTH = 86;
+const DESKTOP_HEIGHT = 30;
+const MOBILE_WIDTH = 62;
+const MOBILE_HEIGHT = 21;
 const CELL_WIDTH = 12;
 const CELL_HEIGHT = 20;
 const FRAME_INTERVAL = 1000 / 12;
@@ -75,8 +79,11 @@ function colorLine(line) {
   return colors;
 }
 
-function createEditorFrame() {
-  const grid = new AsciiGrid(WIDTH, HEIGHT, "0");
+function createEditorFrame(compact) {
+  const width = compact ? MOBILE_WIDTH : DESKTOP_WIDTH;
+  const height = compact ? MOBILE_HEIGHT : DESKTOP_HEIGHT;
+  const codeLeft = compact ? 6 : 7;
+  const grid = new AsciiGrid(width, height, "0");
   const lines = SOURCE.split("\n");
   const syntax = lines.map(colorLine);
   const keys = [];
@@ -94,7 +101,7 @@ function createEditorFrame() {
 
   const period = typingTime + 2.5;
   const top = 4;
-  const visibleLines = HEIGHT - 7;
+  const visibleLines = height - 7;
 
   function draw(time) {
     grid.clear();
@@ -110,16 +117,17 @@ function createEditorFrame() {
       if (previous[1] < 0) currentColumn = lines[currentLine] ? lines[currentLine].length - lines[currentLine].trimStart().length : 0;
     }
 
-    grid.box(0, 0, WIDTH, HEIGHT, "7", "rounded");
+    grid.box(0, 0, width, height, "7", "rounded");
     grid.text(2, 0, "●", "5");
     grid.text(4, 0, "●", "4");
     grid.text(6, 0, "●", "2");
-    grid.text(WIDTH / 2 - 12, 0, " rate-limit.ts · api-gateway ", "1");
+    const title = compact ? " rate-limit.ts " : " rate-limit.ts · api-gateway ";
+    grid.text(Math.floor((width - title.length) / 2), 0, title, "1");
     grid.text(2, 1, "• rate-limit.ts", "0");
     grid.set(18, 1, "●", "0");
     grid.text(21, 1, "• store.ts", "1");
     grid.text(33, 1, "• index.ts", "1");
-    grid.hline(1, WIDTH - 2, 2, "─", "8");
+    grid.hline(1, width - 2, 2, "─", "8");
     grid.hline(2, 17, 2, "━", "3");
     grid.text(2, 3, "src / middleware / rate-limit.ts", "7");
 
@@ -128,23 +136,33 @@ function createEditorFrame() {
       const lineIndex = row + scroll;
       const y = top + row;
       if (lineIndex >= lines.length || lineIndex > currentLine) break;
-      grid.text(2, y, String(lineIndex + 1).padStart(3), lineIndex === currentLine ? "0" : "7");
+      grid.text(2, y, String(lineIndex + 1).padStart(compact ? 2 : 3), lineIndex === currentLine ? "0" : "7");
       const line = lines[lineIndex];
-      const length = lineIndex < currentLine ? line.length : Math.min(line.length, currentColumn);
-      for (let index = 0; index < length; index += 1) grid.set(7 + index, y, line[index], syntax[lineIndex][index]);
-      const minimapLength = Math.min(12, Math.ceil(line.trim().length / 4));
-      const indentation = Math.floor((line.length - line.trimStart().length) / 2);
-      for (let index = 0; index < minimapLength; index += 1) grid.set(WIDTH - 15 + indentation + index, y, "▪", lineIndex === currentLine ? "1" : "8");
+      const maxChars = width - codeLeft - (compact ? 2 : 18);
+      const length = Math.min(maxChars, lineIndex < currentLine ? line.length : Math.min(line.length, currentColumn));
+      for (let index = 0; index < length; index += 1) grid.set(codeLeft + index, y, line[index], syntax[lineIndex][index]);
+      if (!compact) {
+        const minimapLength = Math.min(12, Math.ceil(line.trim().length / 4));
+        const indentation = Math.floor((line.length - line.trimStart().length) / 2);
+        for (let index = 0; index < minimapLength; index += 1) grid.set(width - 15 + indentation + index, y, "▪", lineIndex === currentLine ? "1" : "8");
+      }
     }
 
-    grid.vline(WIDTH - 17, 3, HEIGHT - 4, "│", "8");
+    if (!compact) grid.vline(width - 17, 3, height - 4, "│", "8");
     const cursorY = top + currentLine - scroll;
-    if (currentLine < lines.length && Math.floor(localTime * 2.5) % 2 === 0) grid.set(7 + currentColumn, cursorY, "_", "3");
-    grid.hline(1, WIDTH - 2, HEIGHT - 3, "─", "8");
-    grid.text(2, HEIGHT - 2, "◆ main", "6");
-    grid.text(10, HEIGHT - 2, "✓ 0 problems", "2");
+    if (currentLine < lines.length && Math.floor(localTime * 2.5) % 2 === 0 && codeLeft + currentColumn < width - 1) {
+      grid.set(codeLeft + currentColumn, cursorY, "_", "3");
+    }
+    grid.hline(1, width - 2, height - 3, "─", "8");
+    grid.text(2, height - 2, "◆ main", "6");
+    grid.text(10, height - 2, compact ? "✓ 0 err" : "✓ 0 problems", "2");
     const status = "Ln " + (Math.min(currentLine, lines.length - 1) + 1) + ", Col " + (currentColumn + 1);
-    grid.text(WIDTH - 46, HEIGHT - 2, status.padEnd(14) + "Spaces: 2   UTF-8   TypeScript", "1");
+    if (compact) {
+      const rightStatus = status + "  TS";
+      grid.text(width - rightStatus.length - 2, height - 2, rightStatus, "1");
+    } else {
+      grid.text(width - 46, height - 2, status.padEnd(14) + "Spaces: 2   UTF-8   TypeScript", "1");
+    }
     return grid.frame();
   }
 
@@ -162,16 +180,18 @@ const createColorFor = ({ paper, slate, caramel, sand }) => {
 
 /** The editor pauses offscreen and uses a readable still when motion is disabled. */
 export default function CodeEditorScene() {
+  const compact = useCompactViewport();
+  const createScene = useCallback(() => createEditorFrame(compact), [compact]);
   return (
     <AsciiScene
       className="code-editor-canvas"
-      columns={WIDTH}
-      rows={HEIGHT}
+      columns={compact ? MOBILE_WIDTH : DESKTOP_WIDTH}
+      rows={compact ? MOBILE_HEIGHT : DESKTOP_HEIGHT}
       cellWidth={CELL_WIDTH}
       cellHeight={CELL_HEIGHT}
       frameInterval={FRAME_INTERVAL}
       font='15.5px "DM Mono", monospace'
-      createScene={createEditorFrame}
+      createScene={createScene}
       createColorFor={createColorFor}
     />
   );
