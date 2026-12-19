@@ -202,3 +202,21 @@ test("home closing section keeps mobile horizontal padding and stays within view
   expect(metrics.headingRight).toBeLessThanOrEqual(metrics.viewportWidth - metrics.paddingRight + 1);
   expect(metrics.buttonLeft).toBeGreaterThanOrEqual(metrics.paddingLeft - 1);
 });
+
+test("site stays locked to its dark theme in both light and dark browser color schemes", async ({ page }) => {
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto("", { waitUntil: "domcontentloaded" });
+    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute("content", "only dark");
+    const theme = await page.evaluate(() => ({
+      htmlBg: getComputedStyle(document.documentElement).backgroundColor,
+      bodyBg: getComputedStyle(document.body).backgroundColor,
+      bodyColor: getComputedStyle(document.body).color,
+      colorScheme: getComputedStyle(document.documentElement).colorScheme,
+    }));
+    expect(theme.htmlBg, `html bg in ${colorScheme} mode`).toBe("rgb(1, 4, 14)");
+    expect(theme.bodyBg, `body bg in ${colorScheme} mode`).toBe("rgb(1, 4, 14)");
+    expect(theme.bodyColor, `body ink in ${colorScheme} mode`).toBe("rgb(217, 226, 231)");
+    expect(theme.colorScheme, `color-scheme in ${colorScheme} mode`).toContain("dark");
+  }
+});
