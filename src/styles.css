@@ -1102,6 +1102,28 @@ h2 em {
 .fact-step {
   position: relative;
   min-width: 0;
+  --step-accent: #cf8d5c;
+  --step-next: var(--sand);
+  --step-title-active: var(--sand);
+}
+
+/* On-theme tonal identity per milestone (steel-cyan code · warm caramel USA · sage-green certified) */
+.fact-step:nth-child(1) {
+  --step-accent: #73c0d8;
+  --step-next: #cf8d5c;
+  --step-title-active: #e2eff3;
+}
+
+.fact-step:nth-child(2) {
+  --step-accent: #cf8d5c;
+  --step-next: #7ec699;
+  --step-title-active: #f0e3d2;
+}
+
+.fact-step:nth-child(3) {
+  --step-accent: #7ec699;
+  --step-next: #7ec699;
+  --step-title-active: #e3f0e7;
 }
 
 .fact-step-trigger {
@@ -1120,7 +1142,7 @@ h2 em {
 }
 
 .fact-step-trigger:focus-visible {
-  outline: 1px solid var(--caramel);
+  outline: 1px solid var(--step-accent);
   outline-offset: 6px;
   border-radius: 4px;
 }
@@ -1139,7 +1161,7 @@ h2 em {
   letter-spacing: .1em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--step-accent) 68%, var(--muted));
   transition: color .24s ease, transform .24s cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -1150,27 +1172,27 @@ h2 em {
   bottom: 0;
   width: 1px;
   height: 8px;
-  background: color-mix(in srgb, var(--line) 95%, transparent);
+  background: color-mix(in srgb, var(--step-accent) 34%, var(--line));
   transform: translateX(-50%);
   transition: background-color .24s ease, height .24s cubic-bezier(.22, 1, .36, 1);
 }
 
 .fact-step.is-reached .fact-step-date {
-  color: var(--caramel);
+  color: var(--step-accent);
 }
 
 .fact-step.is-reached .fact-step-date::after {
-  background: color-mix(in srgb, var(--caramel) 68%, transparent);
+  background: color-mix(in srgb, var(--step-accent) 72%, transparent);
 }
 
 .fact-step.is-active .fact-step-date {
-  color: var(--sand);
+  color: var(--step-accent);
   transform: translateY(-2px);
 }
 
 .fact-step.is-active .fact-step-date::after {
   height: 10px;
-  background: var(--caramel);
+  background: var(--step-accent);
 }
 
 .fact-step-track {
@@ -1218,7 +1240,7 @@ h2 em {
   right: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--caramel) 0%, var(--sand) 100%);
+  background: linear-gradient(90deg, var(--step-accent) 0%, var(--step-next) 100%);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .42s cubic-bezier(.22, 1, .36, 1);
@@ -1235,7 +1257,7 @@ h2 em {
   display: block;
   width: 12px;
   height: 12px;
-  border: 1.5px solid color-mix(in srgb, var(--slate) 44%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--step-accent) 46%, var(--line));
   background: var(--surface-warm);
   box-shadow: 0 0 0 6px var(--surface-warm);
   transform: rotate(45deg);
@@ -1246,7 +1268,7 @@ h2 em {
   content: "";
   position: absolute;
   inset: -5.5px;
-  border: 1px solid color-mix(in srgb, var(--caramel) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--step-accent) 68%, transparent);
   opacity: 0;
   transform: scale(.72);
   transition: opacity .26s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
@@ -1256,13 +1278,13 @@ h2 em {
   content: "";
   position: absolute;
   inset: 2px;
-  background: var(--caramel);
+  background: var(--step-accent);
   transform: scale(0);
   transition: transform .28s cubic-bezier(.22, 1, .36, 1), background-color .24s ease;
 }
 
 .fact-step.is-reached .fact-step-node {
-  border-color: var(--caramel);
+  border-color: var(--step-accent);
 }
 
 .fact-step.is-reached .fact-step-node::after {
@@ -1270,7 +1292,7 @@ h2 em {
 }
 
 .fact-step.is-active .fact-step-node {
-  border-color: var(--sand);
+  border-color: var(--step-title-active);
   transform: rotate(45deg) scale(1.12);
 }
 
@@ -1280,7 +1302,7 @@ h2 em {
 }
 
 .fact-step.is-active .fact-step-node::after {
-  background: var(--sand);
+  background: var(--step-accent);
 }
 
 .fact-step-copy {
@@ -1313,7 +1335,7 @@ h2 em {
   bottom: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--caramel) 0%, var(--sand) 100%);
+  background: linear-gradient(90deg, var(--step-accent) 0%, var(--step-title-active) 100%);
   clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
   transform: scaleX(0);
   transform-origin: center;
@@ -1321,9 +1343,9 @@ h2 em {
 }
 
 .fact-step.is-active .fact-step-title {
-  color: var(--sand);
+  color: var(--step-title-active);
   transform: translateY(-1px);
-  text-shadow: 0.03em 0.03em 0 color-mix(in srgb, var(--paper) 82%, var(--caramel));
+  text-shadow: 0.03em 0.03em 0 color-mix(in srgb, var(--paper) 78%, var(--step-accent));
 }
 
 .fact-step.is-active .fact-step-title::after {
@@ -2741,12 +2763,17 @@ blockquote, .quote {
     padding: var(--space-3) 0 0;
   }
   .hero h1 {
-    font-size: clamp(2.45rem, 11.5vw, 5.5rem);
-    line-height: .94;
+    font-size: clamp(2.45rem, 11vw, 5.5rem);
+    line-height: 1.06;
+    letter-spacing: .01em;
+  }
+  .hero-name {
+    height: 2.28em;
   }
   .hero h1 em {
     font-size: .94em;
-    letter-spacing: -.03em;
+    letter-spacing: .01em;
+    padding-bottom: .14em;
   }
   .hero-intro {
     grid-template-columns: 1fr;
@@ -2920,6 +2947,12 @@ blockquote, .quote {
         transparent 1px 14px
       );
   }
+  .fact-step:nth-child(1) .fact-step-rail::after {
+    --seg-fill: var(--seg-0, 1);
+  }
+  .fact-step:nth-child(2) .fact-step-rail::after {
+    --seg-fill: var(--seg-1, 0);
+  }
   .fact-step-rail::after {
     top: 0;
     right: auto;
@@ -2927,12 +2960,14 @@ blockquote, .quote {
     left: 4px;
     width: 2px;
     height: auto;
-    background: linear-gradient(180deg, var(--caramel) 0%, var(--sand) 100%);
-    transform: scaleY(0);
+    background: linear-gradient(180deg, var(--step-accent) 0%, var(--step-next) 100%);
+    transform: scaleY(var(--seg-fill, 0));
     transform-origin: top;
+    transition: transform .18s cubic-bezier(.22, 1, .36, 1);
+    will-change: transform;
   }
   .fact-step.is-segment-done .fact-step-rail::after {
-    transform: scaleY(1);
+    transform: scaleY(var(--seg-fill, 1));
   }
   .fact-step-date {
     grid-column: 2;
@@ -3105,19 +3140,24 @@ blockquote, .quote {
     line-height: 1.6;
   }
   .hero h1 {
-    font-size: clamp(2.35rem, 10.5vw, 3.1rem);
-    line-height: .91;
-    letter-spacing: -.045em;
+    font-size: clamp(2.2rem, 10vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: .015em;
   }
   .hero-name {
-    height: 1.95em;
+    height: 2.34em;
   }
   .hero h1 em {
-    padding-bottom: .12em;
+    letter-spacing: .015em;
+    padding-bottom: .16em;
+  }
+  .name-option-thai {
+    letter-spacing: -.01em;
+    line-height: 1.18;
   }
   .hero-intro {
     gap: 17px;
-    margin-top: 12px;
+    margin-top: 16px;
   }
   .hero-lead {
     max-width: 31ch;

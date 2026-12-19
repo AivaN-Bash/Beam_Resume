@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Arrow from "../components/Arrow";
 import AsciiPortrait from "../components/AsciiPortrait";
@@ -83,11 +83,88 @@ const marqueeItems = [
 
 export default function Home() {
   const heroRef = useRef(null);
+  const timelineRef = useRef(null);
+  const manualTimelineUntilRef = useRef(0);
   const [showThaiName, pauseHandlers] = useBilingualToggle();
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [activeMilestone, setActiveMilestone] = useState(1);
   const portraitSrc = `${import.meta.env.BASE_URL}images/phawat-cutout.png`;
   useScrollParallax(heroRef);
+
+  const selectMilestone = (idx, isManual = false) => {
+    setActiveMilestone(idx);
+    if (isManual) {
+      manualTimelineUntilRef.current = performance.now() + 700;
+      const el = timelineRef.current;
+      if (el && window.matchMedia("(max-width: 800px)").matches) {
+        el.style.setProperty("--seg-0", idx >= 1 ? "1" : "0");
+        el.style.setProperty("--seg-1", idx >= 2 ? "1" : "0");
+      }
+    }
+  };
+
+  useEffect(() => {
+    const el = timelineRef.current;
+    if (!el || typeof window === "undefined") return undefined;
+
+    const mobileQuery = window.matchMedia("(max-width: 800px)");
+    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let rafId = 0;
+
+    const syncFromScroll = () => {
+      rafId = 0;
+      if (!mobileQuery.matches) {
+        el.style.removeProperty("--seg-0");
+        el.style.removeProperty("--seg-1");
+        return;
+      }
+      if (reducedQuery.matches) {
+        el.style.setProperty("--seg-0", "1");
+        el.style.setProperty("--seg-1", "1");
+        setActiveMilestone(2);
+        return;
+      }
+      if (performance.now() < manualTimelineUntilRef.current) return;
+
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startY = vh * 0.78;
+      const endY = vh * 0.28;
+      const totalSpan = Math.max(1, startY - endY + rect.height * 0.45);
+      const traveled = startY - rect.top;
+      const progress = Math.min(1, Math.max(0, traveled / totalSpan));
+
+      const seg0 = Math.min(1, Math.max(0, progress * 2));
+      const seg1 = Math.min(1, Math.max(0, (progress - 0.5) * 2));
+      el.style.setProperty("--seg-0", seg0.toFixed(4));
+      el.style.setProperty("--seg-1", seg1.toFixed(4));
+
+      const nextActive = progress < 0.36 ? 0 : progress < 0.84 ? 1 : 2;
+      setActiveMilestone((prev) => (prev === nextActive ? prev : nextActive));
+    };
+
+    const scheduleSync = () => {
+      if (reducedQuery.matches) {
+        syncFromScroll();
+        return;
+      }
+      if (!rafId) rafId = window.requestAnimationFrame(syncFromScroll);
+    };
+
+    syncFromScroll();
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
+    mobileQuery.addEventListener?.("change", scheduleSync);
+    reducedQuery.addEventListener?.("change", scheduleSync);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
+      mobileQuery.removeEventListener?.("change", scheduleSync);
+      reducedQuery.removeEventListener?.("change", scheduleSync);
+    };
+  }, []);
 
   return (
     <div className="page home">
@@ -169,7 +246,7 @@ export default function Home() {
       </section>
 
       <section className="fit-strip section" aria-label="Key milestones">
-        <ol className="fact-timeline">
+        <ol className="fact-timeline" ref={timelineRef}>
           {credentialMilestones.map((item, idx) => {
             const isReached = idx <= activeMilestone;
             const isActive = idx === activeMilestone;
@@ -183,9 +260,9 @@ export default function Home() {
                   type="button"
                   className="fact-step-trigger"
                   aria-current={isActive ? "step" : undefined}
-                  onMouseEnter={() => setActiveMilestone(idx)}
-                  onFocus={() => setActiveMilestone(idx)}
-                  onClick={() => setActiveMilestone(idx)}
+                  onMouseEnter={() => selectMilestone(idx, false)}
+                  onFocus={() => selectMilestone(idx, false)}
+                  onClick={() => selectMilestone(idx, true)}
                 >
                   <span className="fact-step-date">{item.stamp}</span>
                   <span className="fact-step-track" aria-hidden="true">
