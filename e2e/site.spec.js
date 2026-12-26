@@ -164,6 +164,7 @@ test("primary pages meet the automated WCAG 2.1 A and AA checks", async ({ page 
 
 test("initial keyboard tab starts at skip link and route navigation focuses main", async ({ page }) => {
   await page.goto("", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeAttached();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
 
@@ -219,4 +220,34 @@ test("site stays locked to its dark theme in both light and dark browser color s
     expect(theme.bodyColor, `body ink in ${colorScheme} mode`).toBe("rgb(217, 226, 231)");
     expect(theme.colorScheme, `color-scheme in ${colorScheme} mode`).toContain("dark");
   }
+});
+
+test("home scroll-reveal replays when scrolled below viewport and stays visible above", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("", { waitUntil: "domcontentloaded" });
+
+  const target = page.locator(".explore-header");
+  await expect(target).toHaveClass(/scroll-reveal-pending/);
+  await expect(target).not.toHaveClass(/scroll-reveal-visible/);
+
+  await target.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await expect(target).toHaveClass(/scroll-reveal-visible/);
+  await expect(target).not.toHaveClass(/scroll-reveal-pending/);
+
+  await page.evaluate(() => {
+    document.scrollingElement.scrollTop = document.documentElement.scrollHeight;
+  });
+  await expect.poll(() => target.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThan(0);
+  await expect(target).toHaveClass(/scroll-reveal-visible/);
+  await expect(target).not.toHaveClass(/scroll-reveal-pending/);
+
+  await page.evaluate(() => {
+    document.scrollingElement.scrollTop = 0;
+  });
+  await expect(target).toHaveClass(/scroll-reveal-pending/);
+  await expect(target).not.toHaveClass(/scroll-reveal-visible/);
+
+  await target.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await expect(target).toHaveClass(/scroll-reveal-visible/);
+  await expect(target).not.toHaveClass(/scroll-reveal-pending/);
 });

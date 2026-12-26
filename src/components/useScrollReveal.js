@@ -42,13 +42,20 @@ export default function useScrollReveal(rootRef, pathname) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     if (typeof IntersectionObserver === "undefined") return undefined;
 
+    const observed = new WeakSet();
+
     const revealElement = (el) => {
+      if (!el.classList.contains("scroll-reveal-pending")) return;
       el.classList.remove("scroll-reveal-pending");
       el.classList.add("scroll-reveal-visible");
-      observer.unobserve(el);
     };
 
-    const observer = new IntersectionObserver(
+    const resetElement = (el) => {
+      el.classList.remove("scroll-reveal-visible");
+      el.classList.add("scroll-reveal-pending");
+    };
+
+    const revealObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
@@ -56,6 +63,18 @@ export default function useScrollReveal(rootRef, pathname) {
         }
       },
       { threshold: 0.06, rootMargin: "0px 0px -10% 0px" },
+    );
+
+    const resetObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) continue;
+          if (entry.boundingClientRect.top > window.innerHeight) {
+            resetElement(entry.target);
+          }
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px 16px 0px" },
     );
 
     const handleScrollBottom = () => {
@@ -72,14 +91,15 @@ export default function useScrollReveal(rootRef, pathname) {
         const targets = root.querySelectorAll(selector);
         for (const el of targets) {
           if (el.closest(".timeline-item-reveal")) continue;
-          if (el.dataset.revealBound === "1" || el.classList.contains("scroll-reveal-visible")) continue;
-          el.dataset.revealBound = "1";
+          if (observed.has(el)) continue;
+          observed.add(el);
+          el.dataset.reveal = dir;
           const rect = el.getBoundingClientRect();
           if (rect.height > 0 && rect.top > thresholdY) {
-            el.dataset.reveal = dir;
             el.classList.add("scroll-reveal-pending");
-            observer.observe(el);
           }
+          revealObserver.observe(el);
+          resetObserver.observe(el);
         }
       }
       handleScrollBottom();
@@ -96,7 +116,8 @@ export default function useScrollReveal(rootRef, pathname) {
     return () => {
       window.removeEventListener("scroll", handleScrollBottom);
       mutationObserver?.disconnect();
-      observer.disconnect();
+      revealObserver.disconnect();
+      resetObserver.disconnect();
     };
   }, [rootRef, pathname]);
 }

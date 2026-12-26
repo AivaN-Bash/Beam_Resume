@@ -871,12 +871,6 @@ h2 em {
   transform: translateY(3px);
 }
 
-.ascii-portrait canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .home-marquee {
   margin: 0 -5vw;
   overflow: hidden;
@@ -5535,7 +5529,7 @@ html, body {
   transform: translate3d(0, 1px, 0);
 }
 
-/* Site-wide single-fire calm vertical GPU scroll reveal */
+/* Site-wide replayable calm vertical GPU scroll reveal */
 .scroll-reveal-pending {
   opacity: 0;
   transform: translate3d(0, 34px, 0) scale(.985);

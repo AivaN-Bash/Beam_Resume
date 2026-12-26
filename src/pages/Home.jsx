@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Arrow from "../components/Arrow";
 import ExploreAsciiCover from "../components/ExploreAsciiCover";
@@ -8,242 +8,24 @@ import ViaductTrainScene from "../components/ViaductTrainScene";
 import WriteReveal from "../components/WriteReveal";
 import useBilingualToggle from "../components/useBilingualToggle";
 import useScrollParallax from "../components/useScrollParallax";
-import { projects, skillGroups } from "../data/portfolio";
+import useTimelineScroll from "../components/useTimelineScroll";
+import { credentialMilestones, exploreCards, marqueeItems } from "../data/home";
 import { prefetchRoute } from "../utils/routePrefetch";
-
-const exploreCards = [
-  {
-    to: "/experience",
-    path: "~/experience",
-    command: "cd experience",
-    title: "Experience",
-    desc: "Dollywood guest service, hospitality, and Computer Science at ABAC.",
-    meta: "USA · Thailand",
-    variant: "experience",
-  },
-  {
-    to: "/projects",
-    path: "~/projects",
-    command: "ls projects",
-    title: "Projects",
-    desc: "TAeOH, MONO/VAULT, Hall of Fame, hotel kiosk, and interactive tools.",
-    meta: `${projects.length} builds`,
-    variant: "projects",
-  },
-  {
-    to: "/skills",
-    path: "~/skills",
-    command: "cat skills",
-    title: "Skills",
-    desc: "Customer support, React, Java, Python, office suites, and English/Thai.",
-    meta: `${skillGroups.length} domains`,
-    variant: "skills",
-  },
-  {
-    to: "/contact",
-    path: "~/contact",
-    command: "ping contact",
-    title: "Contact",
-    desc: "Open to customer service, hospitality, support, or junior tech roles.",
-    meta: "Available now",
-    live: true,
-    variant: "contact",
-  },
-];
-
-const credentialMilestones = [
-  {
-    id: 1,
-    slug: "computer-science",
-    stamp: "2021 / 2023",
-    title: "Computer Science",
-    detail: "Three years at ABAC",
-    location: "ABAC · Bangna",
-    summary: "Studied at Assumption University for three years. Coursework included programming fundamentals and problem solving.",
-    highlights: ["3 years coursework", "Java & Python", "Systems & SQL"],
-    ctaLabel: "View education",
-    ctaTo: "/experience",
-    cmd: "open /experience",
-  },
-  {
-    id: 2,
-    slug: "dollywood-usa",
-    stamp: "Mar–Jun 2023",
-    title: "Dollywood · USA",
-    detail: "Rental and retail service",
-    location: "Pigeon Forge, TN · USA",
-    summary: "Helped guests rent scooters, explained how to use them safely, entered bookings, kept records, and prepared equipment for the next day.",
-    highlights: ["Guest scooter rentals", "Bookings & records", "U.S. Work & Travel"],
-    ctaLabel: "Read experience",
-    ctaTo: "/experience",
-    cmd: "open /experience",
-  },
-  {
-    id: 3,
-    slug: "toeic-810",
-    stamp: "CEFR B2",
-    title: "TOEIC 810",
-    detail: "English · Verified score",
-    location: "ETS · Verified Score",
-    summary: "Verified CEFR B2 English alongside native Thai — built for clear guest communication, documentation, and cross-cultural teamwork.",
-    highlights: ["Score: 810 / 990", "CEFR B2 certified", "English + Thai"],
-    ctaLabel: "Explore skills",
-    ctaTo: "/skills",
-    cmd: "open /skills",
-  },
-];
-
-const marqueeItems = [
-  "Customer service",
-  "Computer Science",
-  "U.S. work experience",
-  "TOEIC 810",
-  "English + Thai",
-  "Ready to learn",
-  "Guest support",
-  "Problem solving",
-];
 
 export default function Home() {
   const heroRef = useRef(null);
-  const timelineRef = useRef(null);
-  const stepRefs = useRef([]);
-  const manualTimelineUntilRef = useRef(0);
-  const manualScrollYRef = useRef(null);
   const [showThaiName, pauseHandlers] = useBilingualToggle();
   const [portraitFailed, setPortraitFailed] = useState(false);
-  const [activeMilestone, setActiveMilestone] = useState(1);
+  const {
+    timelineRef,
+    stepRefs,
+    activeMilestone,
+    selectMilestone,
+    handleStepKeyDown,
+  } = useTimelineScroll(credentialMilestones.length);
   const activeItem = credentialMilestones[activeMilestone] ?? credentialMilestones[0];
   const portraitSrc = `${import.meta.env.BASE_URL}images/phawat-cutout.png`;
   useScrollParallax(heroRef);
-
-  const selectMilestone = (idx, isManual = false) => {
-    setActiveMilestone(idx);
-    if (isManual) {
-      manualTimelineUntilRef.current = performance.now() + 1400;
-      manualScrollYRef.current = typeof window !== "undefined" ? window.scrollY : null;
-      const el = timelineRef.current;
-      if (el && window.matchMedia("(max-width: 800px)").matches) {
-        el.style.setProperty("--seg-0", idx >= 1 ? "1" : "0");
-        el.style.setProperty("--seg-1", idx >= 2 ? "1" : "0");
-      }
-    }
-  };
-
-  const handleStepKeyDown = (event, idx) => {
-    const len = credentialMilestones.length;
-    let nextIdx = null;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      nextIdx = (idx + 1) % len;
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      nextIdx = (idx - 1 + len) % len;
-    } else if (event.key === "Home") {
-      nextIdx = 0;
-    } else if (event.key === "End") {
-      nextIdx = len - 1;
-    }
-    if (nextIdx === null) return;
-    event.preventDefault();
-    selectMilestone(nextIdx, true);
-    stepRefs.current[nextIdx]?.focus();
-  };
-
-  useEffect(() => {
-    const el = timelineRef.current;
-    if (!el || typeof window === "undefined") return undefined;
-
-    const mobileQuery = window.matchMedia("(max-width: 800px)");
-    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let rafId = 0;
-    let inView = true;
-    let lastSeg0 = "";
-    let lastSeg1 = "";
-
-    const syncFromScroll = () => {
-      rafId = 0;
-      if (!mobileQuery.matches) {
-        if (lastSeg0 || lastSeg1) {
-          el.style.removeProperty("--seg-0");
-          el.style.removeProperty("--seg-1");
-          lastSeg0 = "";
-          lastSeg1 = "";
-        }
-        return;
-      }
-      if (reducedQuery.matches) {
-        if (manualScrollYRef.current === null && (lastSeg0 !== "1" || lastSeg1 !== "1")) {
-          el.style.setProperty("--seg-0", "1");
-          el.style.setProperty("--seg-1", "1");
-          lastSeg0 = "1";
-          lastSeg1 = "1";
-          setActiveMilestone(2);
-        }
-        return;
-      }
-      if (!inView || performance.now() < manualTimelineUntilRef.current) return;
-      if (manualScrollYRef.current !== null) {
-        if (Math.abs(window.scrollY - manualScrollYRef.current) < 48) return;
-        manualScrollYRef.current = null;
-      }
-
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const startY = vh * 0.78;
-      const endY = vh * 0.28;
-      const totalSpan = Math.max(1, startY - endY + rect.height * 0.45);
-      const traveled = startY - rect.top;
-      const progress = Math.min(1, Math.max(0, traveled / totalSpan));
-
-      const seg0 = Math.min(1, Math.max(0, progress * 2)).toFixed(3);
-      const seg1 = Math.min(1, Math.max(0, (progress - 0.5) * 2)).toFixed(3);
-      if (seg0 !== lastSeg0) {
-        el.style.setProperty("--seg-0", seg0);
-        lastSeg0 = seg0;
-      }
-      if (seg1 !== lastSeg1) {
-        el.style.setProperty("--seg-1", seg1);
-        lastSeg1 = seg1;
-      }
-
-      const nextActive = progress < 0.36 ? 0 : progress < 0.84 ? 1 : 2;
-      setActiveMilestone((prev) => (prev === nextActive ? prev : nextActive));
-    };
-
-    const scheduleSync = () => {
-      if (!inView && mobileQuery.matches) return;
-      if (reducedQuery.matches) {
-        syncFromScroll();
-        return;
-      }
-      if (!rafId) rafId = window.requestAnimationFrame(syncFromScroll);
-    };
-
-    const observer = typeof IntersectionObserver !== "undefined"
-      ? new IntersectionObserver(
-          (entries) => {
-            inView = entries.some((entry) => entry.isIntersecting);
-            if (inView) scheduleSync();
-          },
-          { rootMargin: "120px 0px" },
-        )
-      : null;
-    observer?.observe(el);
-
-    syncFromScroll();
-    window.addEventListener("scroll", scheduleSync, { passive: true });
-    window.addEventListener("resize", scheduleSync, { passive: true });
-    mobileQuery.addEventListener?.("change", scheduleSync);
-    reducedQuery.addEventListener?.("change", scheduleSync);
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      observer?.disconnect();
-      window.removeEventListener("scroll", scheduleSync);
-      window.removeEventListener("resize", scheduleSync);
-      mobileQuery.removeEventListener?.("change", scheduleSync);
-      reducedQuery.removeEventListener?.("change", scheduleSync);
-    };
-  }, []);
 
   return (
     <div className="page home">
