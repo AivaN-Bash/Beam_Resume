@@ -37,9 +37,16 @@ function getProjectCategory(tag) {
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("all");
+  const [hasFiltered, setHasFiltered] = useState(false);
   const filteredProjects = activeFilter === "all"
     ? projects
     : projects.filter((p) => getProjectCategory(p.tag) === activeFilter);
+
+  const handleSelectFilter = (filterId) => {
+    if (filterId === activeFilter) return;
+    setHasFiltered(true);
+    setActiveFilter(filterId);
+  };
 
   return (
     <Page title={<>Things I’ve <em>built.</em></>} thaiTitle={<>สิ่งที่ฉัน <span>สร้างเอง</span></>} index="03">
@@ -53,7 +60,7 @@ export default function Projects() {
                 type="button"
                 className={`projects-filter-btn${isActive ? " is-active" : ""}`}
                 aria-pressed={isActive}
-                onClick={() => setActiveFilter(option.id)}
+                onClick={() => handleSelectFilter(option.id)}
               >
                 {option.label}
               </button>
@@ -70,7 +77,10 @@ export default function Projects() {
           const Scene = art?.Scene;
           const isLive = p.tag.includes("LIVE");
           return (
-            <div className="timeline-item" key={p.title}>
+            <div
+              className={hasFiltered ? "timeline-item timeline-item-reveal" : "timeline-item"}
+              key={hasFiltered ? `${activeFilter}-${p.title}` : p.title}
+            >
               <div className={Scene ? "project-content project-content-featured" : "project-content"}>
                 <div className="project-copy">
                   <div className="project-tag-badge">

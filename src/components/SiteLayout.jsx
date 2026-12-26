@@ -9,6 +9,11 @@ import { prefetchRoute } from "../utils/routePrefetch";
 export default function SiteLayout({ children }) {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navState, setNavState] = useState({ path: location.pathname, count: 0 });
+  if (navState.path !== location.pathname) {
+    setNavState({ path: location.pathname, count: navState.count + 1 });
+  }
+  const navCount = navState.path !== location.pathname ? navState.count + 1 : navState.count;
   const menuButtonRef = useRef(null);
   const headerRef = useRef(null);
   const hasNavigatedRef = useRef(false);
@@ -71,6 +76,7 @@ export default function SiteLayout({ children }) {
 
   return (
     <div className="site-shell">
+      {navCount > 0 && <div key={navCount} className="route-wipe-bar" aria-hidden="true" />}
       <BackToTop />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="nav" ref={headerRef} onBlur={handleHeaderBlur}>
@@ -145,7 +151,11 @@ export default function SiteLayout({ children }) {
           ))}
         </nav>
       </header>
-      <main id="main-content" tabIndex={-1}>{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        <div key={location.pathname} className={navCount > 0 ? "route-stage route-stage-enter" : "route-stage"}>
+          {children}
+        </div>
+      </main>
       <footer className="footer">
         <div className="footer-meta">
           <span>© {new Date().getFullYear()} Phawat Tanajiranon</span>

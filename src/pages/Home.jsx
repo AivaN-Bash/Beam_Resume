@@ -57,18 +57,33 @@ const credentialMilestones = [
     stamp: "2021 / 2023",
     title: "Computer Science",
     detail: "Three years at ABAC",
+    location: "ABAC · Bangna",
+    summary: "Studied at Assumption University for three years. Coursework included programming fundamentals and problem solving.",
+    highlights: ["3 years coursework", "Java & Python", "Systems & SQL"],
+    ctaLabel: "View education",
+    ctaTo: "/experience",
   },
   {
     id: 2,
     stamp: "Mar–Jun 2023",
     title: "Dollywood · USA",
     detail: "Rental and retail service",
+    location: "Pigeon Forge, TN · USA",
+    summary: "Helped guests rent scooters, explained how to use them safely, entered bookings, kept records, and prepared equipment for the next day.",
+    highlights: ["Guest scooter rentals", "Bookings & records", "U.S. Work & Travel"],
+    ctaLabel: "Read experience",
+    ctaTo: "/experience",
   },
   {
     id: 3,
     stamp: "CEFR B2",
     title: "TOEIC 810",
     detail: "English · Verified score",
+    location: "ETS · Verified Score",
+    summary: "Verified CEFR B2 English alongside native Thai — built for clear guest communication, documentation, and cross-cultural teamwork.",
+    highlights: ["Score: 810 / 990", "CEFR B2 certified", "English + Thai"],
+    ctaLabel: "Explore skills",
+    ctaTo: "/skills",
   },
 ];
 
@@ -86,23 +101,45 @@ const marqueeItems = [
 export default function Home() {
   const heroRef = useRef(null);
   const timelineRef = useRef(null);
+  const stepRefs = useRef([]);
   const manualTimelineUntilRef = useRef(0);
+  const manualScrollYRef = useRef(null);
   const [showThaiName, pauseHandlers] = useBilingualToggle();
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [activeMilestone, setActiveMilestone] = useState(1);
+  const activeItem = credentialMilestones[activeMilestone] ?? credentialMilestones[0];
   const portraitSrc = `${import.meta.env.BASE_URL}images/phawat-cutout.png`;
   useScrollParallax(heroRef);
 
   const selectMilestone = (idx, isManual = false) => {
     setActiveMilestone(idx);
     if (isManual) {
-      manualTimelineUntilRef.current = performance.now() + 700;
+      manualTimelineUntilRef.current = performance.now() + 1400;
+      manualScrollYRef.current = typeof window !== "undefined" ? window.scrollY : null;
       const el = timelineRef.current;
       if (el && window.matchMedia("(max-width: 800px)").matches) {
         el.style.setProperty("--seg-0", idx >= 1 ? "1" : "0");
         el.style.setProperty("--seg-1", idx >= 2 ? "1" : "0");
       }
     }
+  };
+
+  const handleStepKeyDown = (event, idx) => {
+    const len = credentialMilestones.length;
+    let nextIdx = null;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIdx = (idx + 1) % len;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIdx = (idx - 1 + len) % len;
+    } else if (event.key === "Home") {
+      nextIdx = 0;
+    } else if (event.key === "End") {
+      nextIdx = len - 1;
+    }
+    if (nextIdx === null) return;
+    event.preventDefault();
+    selectMilestone(nextIdx, true);
+    stepRefs.current[nextIdx]?.focus();
   };
 
   useEffect(() => {
@@ -128,14 +165,20 @@ export default function Home() {
         return;
       }
       if (reducedQuery.matches) {
-        el.style.setProperty("--seg-0", "1");
-        el.style.setProperty("--seg-1", "1");
-        lastSeg0 = "1";
-        lastSeg1 = "1";
-        setActiveMilestone(2);
+        if (manualScrollYRef.current === null && (lastSeg0 !== "1" || lastSeg1 !== "1")) {
+          el.style.setProperty("--seg-0", "1");
+          el.style.setProperty("--seg-1", "1");
+          lastSeg0 = "1";
+          lastSeg1 = "1";
+          setActiveMilestone(2);
+        }
         return;
       }
       if (!inView || performance.now() < manualTimelineUntilRef.current) return;
+      if (manualScrollYRef.current !== null) {
+        if (Math.abs(window.scrollY - manualScrollYRef.current) < 48) return;
+        manualScrollYRef.current = null;
+      }
 
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
@@ -286,28 +329,90 @@ export default function Home() {
                 key={item.id}
                 className={`fact-step${isReached ? " is-reached" : ""}${isActive ? " is-active" : ""}${isSegmentDone ? " is-segment-done" : ""}`}
               >
+                <span className="fact-step-track" aria-hidden="true">
+                  <span className="fact-step-node" />
+                  <span className="fact-step-rail" />
+                </span>
                 <button
+                  ref={(node) => { stepRefs.current[idx] = node; }}
                   type="button"
                   className="fact-step-trigger"
                   aria-current={isActive ? "step" : undefined}
+                  aria-expanded={isActive}
+                  aria-controls={`milestone-mobile-${item.id}`}
                   onMouseEnter={() => selectMilestone(idx, false)}
                   onFocus={() => selectMilestone(idx, false)}
                   onClick={() => selectMilestone(idx, true)}
+                  onKeyDown={(event) => handleStepKeyDown(event, idx)}
                 >
                   <span className="fact-step-date">{item.stamp}</span>
-                  <span className="fact-step-track" aria-hidden="true">
-                    <span className="fact-step-node" />
-                    <span className="fact-step-rail" />
-                  </span>
                   <span className="fact-step-copy">
                     <strong className="fact-step-title">{item.title}</strong>
                     <span className="fact-step-desc">{item.detail}</span>
                   </span>
                 </button>
+                <div
+                  id={`milestone-mobile-${item.id}`}
+                  className="fact-step-mobile-detail"
+                  aria-hidden={!isActive}
+                >
+                  <div className="fact-step-mobile-detail-inner">
+                    <span className="fact-detail-loc">{item.location}</span>
+                    <p className="fact-detail-summary">{item.summary}</p>
+                    <ul className="fact-detail-chips" aria-label={`${item.title} highlights`}>
+                      {item.highlights.map((chip) => (
+                        <li key={chip}>{chip}</li>
+                      ))}
+                    </ul>
+                    <Link
+                      className="text-link fact-detail-link"
+                      to={item.ctaTo}
+                      tabIndex={isActive ? 0 : -1}
+                      onPointerEnter={() => prefetchRoute(item.ctaTo)}
+                      onFocus={() => prefetchRoute(item.ctaTo)}
+                    >
+                      {item.ctaLabel} <Arrow />
+                    </Link>
+                  </div>
+                </div>
               </li>
             );
           })}
         </ol>
+
+        <div
+          className="fact-detail-panel"
+          data-step={activeMilestone}
+          role="region"
+          aria-live="polite"
+          aria-label="Selected milestone details"
+        >
+          <div key={activeMilestone} className="fact-detail-content">
+            <div className="fact-detail-main">
+              <div className="fact-detail-meta">
+                <span className="fact-detail-loc">{activeItem.location}</span>
+                <span className="fact-detail-sep" aria-hidden="true">/</span>
+                <span className="fact-detail-stamp">{activeItem.stamp}</span>
+              </div>
+              <p className="fact-detail-summary">{activeItem.summary}</p>
+            </div>
+            <div className="fact-detail-aside">
+              <ul className="fact-detail-chips" aria-label={`${activeItem.title} highlights`}>
+                {activeItem.highlights.map((chip) => (
+                  <li key={chip}>{chip}</li>
+                ))}
+              </ul>
+              <Link
+                className="text-link fact-detail-cta"
+                to={activeItem.ctaTo}
+                onPointerEnter={() => prefetchRoute(activeItem.ctaTo)}
+                onFocus={() => prefetchRoute(activeItem.ctaTo)}
+              >
+                {activeItem.ctaLabel} <Arrow />
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="index-section section" aria-labelledby="explore-heading">
