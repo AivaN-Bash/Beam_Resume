@@ -1710,7 +1710,7 @@ h2 em {
 
 .fact-term-body {
   padding: 16px 18px;
-  animation: fact-detail-enter 220ms cubic-bezier(.22, 1, .36, 1) both;
+  animation: fact-detail-enter 300ms cubic-bezier(.16, 1, .3, 1) backwards;
 }
 
 .fact-term-rows {
@@ -5435,34 +5435,50 @@ html, body {
   }
 }
 
-/* ── 11b. GPU Route, Milestone & Filter Transitions ── */
-@keyframes route-wipe {
+/* ── 11b. GPU Route, Milestone, Filter & Scroll-Reveal Choreography ── */
+@keyframes route-slash-sweep {
   0% {
-    transform: scaleX(0);
-    transform-origin: left center;
+    transform: translate3d(-130%, 0, 0) skewX(-12deg);
     opacity: 1;
   }
-  50% {
-    transform: scaleX(1);
-    transform-origin: left center;
-    opacity: 1;
-  }
-  50.01% {
-    transform: scaleX(1);
-    transform-origin: right center;
+  92% {
     opacity: 1;
   }
   100% {
-    transform: scaleX(0);
-    transform-origin: right center;
+    transform: translate3d(130%, 0, 0) skewX(-12deg);
     opacity: 0;
   }
 }
 
-@keyframes route-enter {
+@keyframes route-slash-streak {
+  0% {
+    transform: translate3d(-20vw, 0, 0) skewX(-12deg);
+    opacity: .95;
+  }
+  88% {
+    opacity: .85;
+  }
+  100% {
+    transform: translate3d(125vw, 0, 0) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes route-enter-head {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 22px, 0) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes route-enter-body {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
   }
   to {
     opacity: 1;
@@ -5473,7 +5489,7 @@ html, body {
 @keyframes fact-detail-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 6px, 0);
+    transform: translate3d(20px, 0, 0);
   }
   to {
     opacity: 1;
@@ -5484,7 +5500,51 @@ html, body {
 @keyframes timeline-reveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 28px, 0) scale(.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes scroll-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0) scale(.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes scroll-reveal-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-34px, 16px, 0) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes scroll-reveal-right {
+  from {
+    opacity: 0;
+    transform: translate3d(34px, 16px, 0) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes scroll-reveal-mobile {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
   }
   to {
     opacity: 1;
@@ -5492,32 +5552,54 @@ html, body {
   }
 }
 
-.route-wipe-bar {
+.route-slash-curtain {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
+  inset: 0;
   z-index: 60;
   pointer-events: none;
-  background: linear-gradient(90deg, #cf8d5c 0%, #e4c59e 52%, #73c0d8 100%);
-  transform-origin: left center;
-  animation: route-wipe 360ms cubic-bezier(.22, 1, .36, 1) both;
+  overflow: hidden;
 }
 
-.route-stage-enter {
-  animation: route-enter 260ms cubic-bezier(.22, 1, .36, 1) both;
+.route-slash-blade {
+  position: absolute;
+  top: -10vh;
+  left: -10vw;
+  width: 120vw;
+  height: 120vh;
+  background: #01040e;
+  border-right: 3px solid #cf8d5c;
+  border-left: 1.5px solid #73c0d8;
+  animation: route-slash-sweep 480ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.route-slash-accent {
+  position: absolute;
+  top: -10vh;
+  left: 0;
+  width: 14px;
+  height: 120vh;
+  background: linear-gradient(180deg, #cf8d5c 0%, #e4c59e 55%, #cf8d5c 100%);
+  animation: route-slash-streak 440ms cubic-bezier(.22, 1, .36, 1) 35ms forwards;
+}
+
+.route-stage-enter .page-heading,
+.route-stage-enter .hero {
+  animation: route-enter-head 460ms cubic-bezier(.16, 1, .3, 1) 40ms backwards;
+}
+
+.route-stage-enter .inner-page > *:not(.page-heading),
+.route-stage-enter .home > *:not(.hero) {
+  animation: route-enter-body 520ms cubic-bezier(.16, 1, .3, 1) 130ms backwards;
 }
 
 .timeline-item-reveal {
-  animation: timeline-reveal 240ms cubic-bezier(.22, 1, .36, 1) both;
+  animation: timeline-reveal 400ms cubic-bezier(.16, 1, .3, 1) backwards;
 }
 
-.timeline-item-reveal:nth-child(2) { animation-delay: 28ms; }
-.timeline-item-reveal:nth-child(3) { animation-delay: 56ms; }
-.timeline-item-reveal:nth-child(4) { animation-delay: 84ms; }
-.timeline-item-reveal:nth-child(5) { animation-delay: 112ms; }
-.timeline-item-reveal:nth-child(6) { animation-delay: 140ms; }
+.timeline-item-reveal:nth-child(2) { animation-delay: 55ms; }
+.timeline-item-reveal:nth-child(3) { animation-delay: 110ms; }
+.timeline-item-reveal:nth-child(4) { animation-delay: 165ms; }
+.timeline-item-reveal:nth-child(5) { animation-delay: 220ms; }
 
 .projects-filter-btn,
 .copy-chip,
@@ -5533,39 +5615,65 @@ html, body {
   transform: translate3d(0, 1px, 0);
 }
 
-/* Site-wide single-fire GPU scroll reveal */
-@keyframes scroll-reveal-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.scroll-reveal-pending {
+/* Site-wide single-fire directional GPU scroll reveal */
+.scroll-reveal-pending,
+.scroll-reveal-pending[data-reveal="up"] {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 44px, 0) scale(.965);
 }
 
-.scroll-reveal-visible {
-  animation: scroll-reveal-in 420ms cubic-bezier(.22, 1, .36, 1) backwards;
+.scroll-reveal-pending[data-reveal="left"] {
+  opacity: 0;
+  transform: translate3d(-34px, 16px, 0) scale(.98);
+}
+
+.scroll-reveal-pending[data-reveal="right"] {
+  opacity: 0;
+  transform: translate3d(34px, 16px, 0) scale(.98);
+}
+
+.scroll-reveal-visible,
+.scroll-reveal-visible[data-reveal="up"] {
+  animation: scroll-reveal-up 660ms cubic-bezier(.16, 1, .3, 1) backwards;
+}
+
+.scroll-reveal-visible[data-reveal="left"] {
+  animation: scroll-reveal-left 640ms cubic-bezier(.16, 1, .3, 1) backwards;
+}
+
+.scroll-reveal-visible[data-reveal="right"] {
+  animation: scroll-reveal-right 640ms cubic-bezier(.16, 1, .3, 1) 110ms backwards;
+}
+
+@media (max-width: 800px) {
+  .scroll-reveal-pending,
+  .scroll-reveal-pending[data-reveal="up"],
+  .scroll-reveal-pending[data-reveal="left"],
+  .scroll-reveal-pending[data-reveal="right"] {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+  }
+  .scroll-reveal-visible,
+  .scroll-reveal-visible[data-reveal="up"],
+  .scroll-reveal-visible[data-reveal="left"],
+  .scroll-reveal-visible[data-reveal="right"] {
+    animation: scroll-reveal-mobile 540ms cubic-bezier(.16, 1, .3, 1) backwards;
+    animation-delay: 0ms;
+  }
 }
 
 .explore-card.scroll-reveal-visible:nth-child(1),
-.skill-row.scroll-reveal-visible:nth-child(1) { animation-delay: 40ms; }
+.skill-row.scroll-reveal-visible:nth-child(1) { animation-delay: 0ms; }
 .explore-card.scroll-reveal-visible:nth-child(2),
-.skill-row.scroll-reveal-visible:nth-child(2) { animation-delay: 80ms; }
+.skill-row.scroll-reveal-visible:nth-child(2) { animation-delay: 90ms; }
 .explore-card.scroll-reveal-visible:nth-child(3),
-.skill-row.scroll-reveal-visible:nth-child(3) { animation-delay: 120ms; }
+.skill-row.scroll-reveal-visible:nth-child(3) { animation-delay: 180ms; }
 .explore-card.scroll-reveal-visible:nth-child(4),
-.skill-row.scroll-reveal-visible:nth-child(4) { animation-delay: 160ms; }
+.skill-row.scroll-reveal-visible:nth-child(4) { animation-delay: 270ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .cutin-overlay,
-  .route-wipe-bar {
+  .route-slash-curtain {
     display: none !important;
   }
   .fact-step-mobile-detail,
@@ -5574,7 +5682,10 @@ html, body {
   .fact-detail-panel {
     transition: none !important;
   }
-  .route-stage-enter,
+  .route-stage-enter .page-heading,
+  .route-stage-enter .hero,
+  .route-stage-enter .inner-page > *:not(.page-heading),
+  .route-stage-enter .home > *:not(.hero),
   .fact-term-body,
   .timeline-item-reveal,
   .scroll-reveal-pending,
@@ -5732,7 +5843,7 @@ html, body {
   }
 
   .nav,
-  .route-wipe-bar,
+  .route-slash-curtain,
   .back-to-top,
   .skip-link,
   .cutin-overlay,
