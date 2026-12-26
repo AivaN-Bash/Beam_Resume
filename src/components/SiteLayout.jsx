@@ -80,12 +80,6 @@ export default function SiteLayout({ children }) {
 
   return (
     <div className="site-shell">
-      {navCount > 0 && (
-        <div key={navCount} className="route-slash-curtain" aria-hidden="true">
-          <span className="route-slash-blade" />
-          <span className="route-slash-accent" />
-        </div>
-      )}
       <BackToTop />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="nav" ref={headerRef} onBlur={handleHeaderBlur}>

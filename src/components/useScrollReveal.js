@@ -2,40 +2,35 @@ import { useEffect } from "react";
 
 const REVEAL_GROUPS = [
   [
-    "left",
-    [
-      ".statement-copy",
-      ".timeline-entry-copy",
-      ".project-copy",
-      ".contact-chat-figure",
-      ".closing-copy",
-    ].join(", "),
-  ],
-  [
-    "right",
-    [
-      ".statement-art",
-      ".timeline-illustration",
-      ".project-art-figure",
-      ".contact-details",
-      ".closing-sig",
-    ].join(", "),
-  ],
-  [
     "up",
     [
+      ".statement-copy",
       ".fit-strip",
       ".explore-header",
       ".explore-card",
+      ".closing-copy",
       ".about-story .content",
       ".about-signoff",
+      ".timeline-entry-copy",
+      ".project-copy",
       ".callout",
       ".projects-cta",
       ".skill-row",
       ".dns-resolver-figure",
       ".skills-note",
       ".contact-intro",
+      ".contact-chat-figure",
       ".placeholder-note",
+    ].join(", "),
+  ],
+  [
+    "up-delayed",
+    [
+      ".statement-art",
+      ".timeline-illustration",
+      ".project-art-figure",
+      ".contact-details",
+      ".closing-sig",
     ].join(", "),
   ],
 ];
