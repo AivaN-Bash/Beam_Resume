@@ -1,9 +1,26 @@
+import { useEffect, useRef, useState } from "react";
 import Arrow from "../components/Arrow";
 import ContactChatScene from "../components/ContactChatScene";
 import Page from "../components/Page";
 import { contactInfo } from "../data/portfolio";
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(contactInfo.email);
+      setCopied(true);
+      window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${contactInfo.email}`;
+    }
+  }
+
   return (
     <Page title={<>Let’s make <em>contact.</em></>} thaiTitle={<>ติดต่อ <span>ฉัน</span></>} index="05">
       <section className="contact-intro">
@@ -33,7 +50,20 @@ export default function Contact() {
           <dl className="contact-details">
             <div className="contact-detail-row">
               <dt>EMAIL</dt>
-              <dd>{contactInfo.email}</dd>
+              <dd className="contact-copy-row">
+                <span>{contactInfo.email}</span>
+                <button
+                  type="button"
+                  className={`copy-chip${copied ? " is-copied" : ""}`}
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                >
+                  {copied ? "COPIED ✓" : "COPY"}
+                </button>
+                <span className="sr-only" role="status" aria-live="polite">
+                  {copied ? "Email address copied to clipboard." : ""}
+                </span>
+              </dd>
             </div>
             <div className="contact-detail-row">
               <dt>LOCATION</dt>

@@ -18,11 +18,15 @@ export default function CutInLoader() {
 
   useEffect(() => {
     if (!active) return undefined;
+    if (pathname !== "/") {
+      setActive(false);
+      return undefined;
+    }
     const timer = window.setTimeout(() => setActive(false), TOTAL_DURATION_MS);
     return () => window.clearTimeout(timer);
-  }, [active]);
+  }, [active, pathname]);
 
-  if (!active) return null;
+  if (!active || pathname !== "/") return null;
 
   return (
     <div className="cutin-overlay" aria-hidden="true">

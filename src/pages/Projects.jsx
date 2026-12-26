@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Arrow from "../components/Arrow";
 import CalculatorAppScene from "../components/CalculatorAppScene";
 import ChessReplayScene from "../components/ChessReplayScene";
@@ -21,11 +22,50 @@ const PROJECT_ART = {
   "This Portfolio": { Scene: PortfolioMarqueeScene, caption: "REACT + VITE", detail: "PERSONAL PORTFOLIO" },
 };
 
+const FILTER_OPTIONS = [
+  { id: "all", label: "All" },
+  { id: "full-stack", label: "Full-Stack" },
+  { id: "web-apps", label: "Web Apps" },
+  { id: "other", label: "Other" },
+];
+
+function getProjectCategory(tag) {
+  if (tag === "LIVE FULL-STACK APP") return "full-stack";
+  if (tag === "LIVE WEB APP") return "web-apps";
+  return "other";
+}
+
 export default function Projects() {
+  const [activeFilter, setActiveFilter] = useState("all");
+  const filteredProjects = activeFilter === "all"
+    ? projects
+    : projects.filter((p) => getProjectCategory(p.tag) === activeFilter);
+
   return (
     <Page title={<>Things I’ve <em>built.</em></>} thaiTitle={<>สิ่งที่ฉัน <span>สร้างเอง</span></>} index="03">
+      <div className="projects-filter-bar">
+        <div className="projects-filter-group" role="group" aria-label="Filter projects">
+          {FILTER_OPTIONS.map((option) => {
+            const isActive = activeFilter === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                className={`projects-filter-btn${isActive ? " is-active" : ""}`}
+                aria-pressed={isActive}
+                onClick={() => setActiveFilter(option.id)}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+        <span className="projects-filter-count" aria-live="polite">
+          {filteredProjects.length} / {projects.length} builds
+        </span>
+      </div>
       <div className="timeline">
-        {projects.map((p) => {
+        {filteredProjects.map((p) => {
           const art = PROJECT_ART[p.title];
           const Scene = art?.Scene;
           const isLive = p.tag.includes("LIVE");

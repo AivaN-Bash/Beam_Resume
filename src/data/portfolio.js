@@ -42,10 +42,10 @@ export const projects = [
     tag: "LIVE WEB APP",
     desc: "A bilingual, touch-friendly hotel kiosk for guests to check in, receive a room assignment and demo QR key, or check out an active stay. The React frontend connects to a Spring Boot API and PostgreSQL database; identity checks, deposits, and QR keys are simulations.",
     stack: ["English and Thai kiosk", "React + Spring Boot", "PostgreSQL", "Check-in and check-out"],
-    url: "https://frontend-nine-kohl-nzqk24mi4s.vercel.app/",
-    action: "Try the hotel kiosk",
-    demoUrl: "https://github.com/AivaN-Bash/Hotel_Checkin",
-    demoAction: "View source on GitHub",
+    demoUrl: "https://frontend-nine-kohl-nzqk24mi4s.vercel.app/",
+    demoAction: "Try the hotel kiosk",
+    url: "https://github.com/AivaN-Bash/Hotel_Checkin",
+    action: "View source on GitHub",
   },
   {
     title: "Watt Wise",
@@ -83,7 +83,7 @@ export const projects = [
 
 export const skillGroups = [
   ["Customer service", ["Face-to-face support", "Rental bookings", "Documentation", "Teamwork"]],
-  ["Systems & tech", ["Python", "Java", "HTML / CSS", "JavaScript", "React", "SQL / MySQL", "Git / GitHub"]],
+  ["Systems & tech", ["Python", "Java", "Spring Boot", "HTML / CSS", "JavaScript", "TypeScript", "React", "PostgreSQL / MySQL", "Git / GitHub"]],
   ["Office & creative", ["Microsoft Word", "PowerPoint", "Excel", "Canva", "Figma", "Photoshop", "Illustrator"]],
   ["Communication", ["English · TOEIC 810", "Thai · Native", "Cross-cultural teamwork", "Clear communication"]],
 ];

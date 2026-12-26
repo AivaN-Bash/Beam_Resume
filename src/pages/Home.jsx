@@ -9,6 +9,7 @@ import WriteReveal from "../components/WriteReveal";
 import useBilingualToggle from "../components/useBilingualToggle";
 import useScrollParallax from "../components/useScrollParallax";
 import { projects, skillGroups } from "../data/portfolio";
+import { prefetchRoute } from "../utils/routePrefetch";
 
 const exploreCards = [
   {
@@ -219,8 +220,8 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-actions">
-              <Link className="button" to="/contact">Let’s talk <Arrow /></Link>
-              <Link className="text-link" to="/projects">Explore my work <Arrow /></Link>
+              <Link className="button" to="/contact" onPointerEnter={() => prefetchRoute("/contact")} onFocus={() => prefetchRoute("/contact")}>Let’s talk <Arrow /></Link>
+              <Link className="text-link" to="/projects" onPointerEnter={() => prefetchRoute("/projects")} onFocus={() => prefetchRoute("/projects")}>Explore my work <Arrow /></Link>
               <SignatureMark className="hero-signature" caption="" />
             </div>
           </div>
@@ -265,7 +266,7 @@ export default function Home() {
           <div className="statement-copy">
             <h2>Customer service experience with a <em><WriteReveal text="technical mindset." holdMs={7000} variant="ink" /></em></h2>
             <p className="large-copy">I have worked with customers in the United States and Thailand, and studied Computer Science at ABAC. I am comfortable explaining a process, keeping track of details, and learning the software behind the work.</p>
-            <Link className="text-link" to="/about">Read my story <Arrow/></Link>
+            <Link className="text-link" to="/about" onPointerEnter={() => prefetchRoute("/about")} onFocus={() => prefetchRoute("/about")}>Read my story <Arrow/></Link>
           </div>
           <figure className="statement-art">
             <ViaductTrainScene />
@@ -316,7 +317,13 @@ export default function Home() {
         </div>
         <div className="explore-grid">
           {exploreCards.map((card) => (
-            <Link to={card.to} className="explore-card" key={card.to}>
+            <Link
+              to={card.to}
+              className="explore-card"
+              key={card.to}
+              onPointerEnter={() => prefetchRoute(card.to)}
+              onFocus={() => prefetchRoute(card.to)}
+            >
               <div className="term-bar" aria-hidden="true">
                 <span className="term-bar-left">
                   <span className="term-prompt-mark">❯</span>
@@ -359,7 +366,7 @@ export default function Home() {
               CUSTOMER SERVICE,<br/>
               <em>SUPPORT</em> <span className="closing-conj">OR</span> <em className="closing-tech">JUNIOR TECH.</em>
             </h2>
-            <Link className="button" to="/contact">Get in touch <Arrow/></Link>
+            <Link className="button" to="/contact" onPointerEnter={() => prefetchRoute("/contact")} onFocus={() => prefetchRoute("/contact")}>Get in touch <Arrow/></Link>
           </div>
           <div className="closing-sig">
             <SignatureMark />

@@ -59,6 +59,11 @@ function createRouteHtml(route, metadata) {
 
   const canonicalPattern = /<link\b(?=[^>]*\brel="canonical")[^>]*>/;
   html = replaceTag(html, canonicalPattern, `<link rel="canonical" href="${escapeHtml(routeUrl)}" />`, "a canonical link");
+
+  if (route !== "/") {
+    html = html.replace(/[ \t]*<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="image")[^>]*phawat-cutout\.png[^>]*>\r?\n?/i, "");
+  }
+
   return html;
 }
 

@@ -3,7 +3,8 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import Arrow from "./Arrow";
 import BackToTop from "./BackToTop";
 import PuppyMascot from "./PuppyMascot";
-import { nav, pageMetadata } from "../data/portfolio";
+import { contactInfo, nav, pageMetadata } from "../data/portfolio";
+import { prefetchRoute } from "../utils/routePrefetch";
 
 export default function SiteLayout({ children }) {
   const location = useLocation();
@@ -62,12 +63,18 @@ export default function SiteLayout({ children }) {
     };
   }, [menuOpen]);
 
+  function handleHeaderBlur(event) {
+    if (menuOpen && event.relatedTarget && headerRef.current && !headerRef.current.contains(event.relatedTarget)) {
+      setMenuOpen(false);
+    }
+  }
+
   return (
     <div className="site-shell">
       <BackToTop />
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="nav" ref={headerRef}>
-        <Link className="brand" to="/">
+      <header className="nav" ref={headerRef} onBlur={handleHeaderBlur}>
+        <Link className="brand" to="/" onPointerEnter={() => prefetchRoute("/")} onFocus={() => prefetchRoute("/")}>
           <span className="brand-mark" aria-hidden="true">
             <img src={`${import.meta.env.BASE_URL}pt-logo.svg`} alt="" width="36" height="36" />
           </span>
@@ -76,7 +83,15 @@ export default function SiteLayout({ children }) {
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {nav.map(([label, path]) => (
-            <NavLink key={path} to={path} end data-label={label} className={({ isActive }) => isActive ? "active" : ""}>
+            <NavLink
+              key={path}
+              to={path}
+              end
+              data-label={label}
+              className={({ isActive }) => isActive ? "active" : ""}
+              onPointerEnter={() => prefetchRoute(path)}
+              onFocus={() => prefetchRoute(path)}
+            >
               <span className="nav-link-label">{label}</span>
             </NavLink>
           ))}
@@ -93,7 +108,13 @@ export default function SiteLayout({ children }) {
           <span />
           <span />
         </button>
-        <Link className="nav-cta" to="/contact">
+        <Link
+          className="nav-cta"
+          to="/contact"
+          aria-current={location.pathname === "/contact" ? "page" : undefined}
+          onPointerEnter={() => prefetchRoute("/contact")}
+          onFocus={() => prefetchRoute("/contact")}
+        >
           <span className="nav-cta-label">Let’s talk</span>
           <svg className="nav-cta-orbit" viewBox="0 0 120 46" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <defs>
@@ -110,7 +131,15 @@ export default function SiteLayout({ children }) {
         </Link>
         <nav id="mobile-navigation" className={`mobile-nav${menuOpen ? " is-open" : ""}`} aria-label="Mobile navigation" aria-hidden={!menuOpen}>
           {nav.map(([label, path]) => (
-            <NavLink key={path} to={path} end className={({ isActive }) => isActive ? "active" : ""} tabIndex={menuOpen ? 0 : -1}>
+            <NavLink
+              key={path}
+              to={path}
+              end
+              className={({ isActive }) => isActive ? "active" : ""}
+              tabIndex={menuOpen ? 0 : -1}
+              onPointerEnter={() => prefetchRoute(path)}
+              onFocus={() => prefetchRoute(path)}
+            >
               <span className="mobile-nav-label">{label}</span><Arrow />
             </NavLink>
           ))}
@@ -118,8 +147,17 @@ export default function SiteLayout({ children }) {
       </header>
       <main id="main-content" tabIndex={-1}>{children}</main>
       <footer className="footer">
-        <span>© {new Date().getFullYear()} Phawat Tanajiranon</span>
-        <span>Customer service · Computer Science · Thailand</span>
+        <div className="footer-meta">
+          <span>© {new Date().getFullYear()} Phawat Tanajiranon</span>
+          <span className="footer-sep" aria-hidden="true">·</span>
+          <span>Customer service · Computer Science · Thailand</span>
+        </div>
+        <nav className="footer-links" aria-label="Footer navigation">
+          <Link to="/projects" onPointerEnter={() => prefetchRoute("/projects")} onFocus={() => prefetchRoute("/projects")}>Projects</Link>
+          <Link to="/skills" onPointerEnter={() => prefetchRoute("/skills")} onFocus={() => prefetchRoute("/skills")}>Skills</Link>
+          <Link to="/contact" onPointerEnter={() => prefetchRoute("/contact")} onFocus={() => prefetchRoute("/contact")}>Contact</Link>
+          <a href={contactInfo.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
       </footer>
     </div>
   );
