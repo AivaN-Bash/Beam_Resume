@@ -54,6 +54,7 @@ const exploreCards = [
 const credentialMilestones = [
   {
     id: 1,
+    slug: "computer-science",
     stamp: "2021 / 2023",
     title: "Computer Science",
     detail: "Three years at ABAC",
@@ -62,9 +63,11 @@ const credentialMilestones = [
     highlights: ["3 years coursework", "Java & Python", "Systems & SQL"],
     ctaLabel: "View education",
     ctaTo: "/experience",
+    cmd: "open /experience",
   },
   {
     id: 2,
+    slug: "dollywood-usa",
     stamp: "Mar–Jun 2023",
     title: "Dollywood · USA",
     detail: "Rental and retail service",
@@ -73,9 +76,11 @@ const credentialMilestones = [
     highlights: ["Guest scooter rentals", "Bookings & records", "U.S. Work & Travel"],
     ctaLabel: "Read experience",
     ctaTo: "/experience",
+    cmd: "open /experience",
   },
   {
     id: 3,
+    slug: "toeic-810",
     stamp: "CEFR B2",
     title: "TOEIC 810",
     detail: "English · Verified score",
@@ -84,6 +89,7 @@ const credentialMilestones = [
     highlights: ["Score: 810 / 990", "CEFR B2 certified", "English + Thai"],
     ctaLabel: "Explore skills",
     ctaTo: "/skills",
+    cmd: "open /skills",
   },
 ];
 
@@ -387,30 +393,45 @@ export default function Home() {
           aria-live="polite"
           aria-label="Selected milestone details"
         >
-          <div key={activeMilestone} className="fact-detail-content">
-            <div className="fact-detail-main">
-              <div className="fact-detail-meta">
-                <span className="fact-detail-loc">{activeItem.location}</span>
-                <span className="fact-detail-sep" aria-hidden="true">/</span>
-                <span className="fact-detail-stamp">{activeItem.stamp}</span>
+          <div className="fact-term-bar" aria-hidden="true">
+            <span className="fact-term-bar-left">
+              <span className="fact-term-prompt">❯</span>
+              <span className="fact-term-path">~/milestones/{activeItem.slug}</span>
+            </span>
+            <span className="fact-term-stamp">{activeItem.stamp}</span>
+          </div>
+          <div key={activeMilestone} className="fact-term-body">
+            <dl className="fact-term-rows">
+              <div className="fact-term-row">
+                <dt>loc</dt>
+                <dd className="fact-term-loc">{activeItem.location}</dd>
               </div>
-              <p className="fact-detail-summary">{activeItem.summary}</p>
-            </div>
-            <div className="fact-detail-aside">
-              <ul className="fact-detail-chips" aria-label={`${activeItem.title} highlights`}>
-                {activeItem.highlights.map((chip) => (
-                  <li key={chip}>{chip}</li>
-                ))}
-              </ul>
-              <Link
-                className="text-link fact-detail-cta"
-                to={activeItem.ctaTo}
-                onPointerEnter={() => prefetchRoute(activeItem.ctaTo)}
-                onFocus={() => prefetchRoute(activeItem.ctaTo)}
-              >
-                {activeItem.ctaLabel} <Arrow />
-              </Link>
-            </div>
+              <div className="fact-term-row">
+                <dt>log</dt>
+                <dd className="fact-term-log">{activeItem.summary}</dd>
+              </div>
+              <div className="fact-term-row">
+                <dt>tag</dt>
+                <dd>
+                  <ul className="fact-term-tags" aria-label={`${activeItem.title} highlights`}>
+                    {activeItem.highlights.map((chip) => (
+                      <li key={chip}>{chip}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div className="fact-term-footer">
+            <span className="fact-term-shell" aria-hidden="true">zsh · utf-8</span>
+            <Link
+              className="fact-term-cta"
+              to={activeItem.ctaTo}
+              onPointerEnter={() => prefetchRoute(activeItem.ctaTo)}
+              onFocus={() => prefetchRoute(activeItem.ctaTo)}
+            >
+              <span className="term-cmd-prompt" aria-hidden="true">$</span> {activeItem.cmd} <Arrow />
+            </Link>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import Arrow from "./Arrow";
 import BackToTop from "./BackToTop";
 import PuppyMascot from "./PuppyMascot";
+import useScrollReveal from "./useScrollReveal";
 import { contactInfo, nav, pageMetadata } from "../data/portfolio";
 import { prefetchRoute } from "../utils/routePrefetch";
 
@@ -16,7 +17,10 @@ export default function SiteLayout({ children }) {
   const navCount = navState.path !== location.pathname ? navState.count + 1 : navState.count;
   const menuButtonRef = useRef(null);
   const headerRef = useRef(null);
+  const mainRef = useRef(null);
   const hasNavigatedRef = useRef(false);
+
+  useScrollReveal(mainRef, location.pathname);
 
   useEffect(() => {
     if (!hasNavigatedRef.current) {
@@ -151,7 +155,7 @@ export default function SiteLayout({ children }) {
           ))}
         </nav>
       </header>
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" ref={mainRef} tabIndex={-1}>
         <div key={location.pathname} className={navCount > 0 ? "route-stage route-stage-enter" : "route-stage"}>
           {children}
         </div>

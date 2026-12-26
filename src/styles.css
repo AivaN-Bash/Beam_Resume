@@ -1651,24 +1651,15 @@ h2 em {
   display: none;
 }
 
-/* Editorial obsidian/mist milestone dossier panel (desktop) */
+/* Matte terminal milestone pane (desktop > 800px; mobile uses .fact-step-mobile-detail) */
 .fact-detail-panel {
   --panel-accent: #cf8d5c;
-  max-width: 1200px;
+  max-width: 820px;
   margin: 28px auto 0;
-  padding: clamp(20px, 2.4vw, 28px) clamp(20px, 2.8vw, 34px);
-  border-top: 1px solid var(--line);
-  border-left: 2px solid var(--panel-accent);
-  background: color-mix(in srgb, var(--paper) 62%, var(--surface-warm));
-  transition: border-left-color .28s ease;
-}
-
-.fact-detail-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr);
-  gap: 18px clamp(24px, 4vw, 52px);
-  align-items: center;
-  animation: fact-detail-enter 220ms cubic-bezier(.22, 1, .36, 1) both;
+  border: 1px solid #2a2d33;
+  border-radius: 8px;
+  background: #141619;
+  overflow: hidden;
 }
 
 .fact-detail-panel[data-step="0"] {
@@ -1683,33 +1674,152 @@ h2 em {
   --panel-accent: #7ec699;
 }
 
-.fact-detail-main {
+.fact-term-bar {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 32px;
+  padding: 0 14px;
+  background: #1d2025;
+  border-bottom: 1px solid #282b30;
+  font: 500 11px/1 'DM Mono', monospace;
+  letter-spacing: .04em;
+}
+
+.fact-term-bar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
 }
 
-.fact-detail-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font: 500 11px/1.2 'DM Mono', monospace;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+.fact-term-prompt {
+  color: #7ec699;
 }
 
-.fact-detail-loc {
+.fact-term-path {
+  color: #73c0d8;
+}
+
+.fact-term-stamp {
+  color: #9ba1ad;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.fact-term-body {
+  padding: 16px 18px;
+  animation: fact-detail-enter 220ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.fact-term-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+}
+
+.fact-term-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.fact-term-row dt {
+  font: 500 11px/1.4 'DM Mono', monospace;
+  letter-spacing: .08em;
+  text-transform: lowercase;
+  color: #9ba1ad;
+}
+
+.fact-term-row dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.fact-term-loc {
+  font: 500 12.5px/1.4 'DM Mono', monospace;
+  letter-spacing: .04em;
+  color: #e4c59e;
+}
+
+.fact-term-log {
+  font-family: var(--font-reading);
+  font-size: 15.5px;
+  line-height: 1.54;
+  color: #d9e2e7;
+  max-width: 62ch;
+}
+
+.fact-term-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fact-term-tags li {
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--panel-accent) 42%, #2a2d33);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--panel-accent) 9%, #141619);
+  color: var(--panel-accent);
+  font: 500 11px/1.25 'DM Mono', monospace;
+  letter-spacing: .04em;
+}
+
+.fact-term-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #191c20;
+  border-top: 1px solid #24272c;
+  font: 500 11px/1 'DM Mono', monospace;
+  letter-spacing: .04em;
+}
+
+.fact-term-shell {
+  color: #9ba1ad;
+}
+
+.fact-term-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e4c59e;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.fact-term-cta:hover,
+.fact-term-cta:focus-visible {
   color: var(--panel-accent);
 }
 
-.fact-detail-sep {
-  color: var(--line);
+.fact-term-cta:focus-visible {
+  outline: 1px solid var(--panel-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.fact-detail-stamp {
-  color: var(--muted);
+.fact-term-cta .arrow {
+  transition: transform .2s ease;
+}
+
+.fact-term-cta:hover .arrow,
+.fact-term-cta:focus-visible .arrow {
+  transform: translate3d(3px, 0, 0);
+}
+
+/* Mobile-shared milestone detail tokens */
+.fact-detail-loc {
+  color: var(--step-accent);
 }
 
 .fact-detail-summary {
@@ -1719,14 +1829,6 @@ h2 em {
   line-height: 1.56;
   color: var(--body-copy);
   max-width: 58ch;
-}
-
-.fact-detail-aside {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  min-width: 0;
 }
 
 .fact-detail-chips {
@@ -5431,6 +5533,36 @@ html, body {
   transform: translate3d(0, 1px, 0);
 }
 
+/* Site-wide single-fire GPU scroll reveal */
+@keyframes scroll-reveal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.scroll-reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.scroll-reveal-visible {
+  animation: scroll-reveal-in 420ms cubic-bezier(.22, 1, .36, 1) backwards;
+}
+
+.explore-card.scroll-reveal-visible:nth-child(1),
+.skill-row.scroll-reveal-visible:nth-child(1) { animation-delay: 40ms; }
+.explore-card.scroll-reveal-visible:nth-child(2),
+.skill-row.scroll-reveal-visible:nth-child(2) { animation-delay: 80ms; }
+.explore-card.scroll-reveal-visible:nth-child(3),
+.skill-row.scroll-reveal-visible:nth-child(3) { animation-delay: 120ms; }
+.explore-card.scroll-reveal-visible:nth-child(4),
+.skill-row.scroll-reveal-visible:nth-child(4) { animation-delay: 160ms; }
+
 @media (prefers-reduced-motion: reduce) {
   .cutin-overlay,
   .route-wipe-bar {
@@ -5443,8 +5575,10 @@ html, body {
     transition: none !important;
   }
   .route-stage-enter,
-  .fact-detail-content,
-  .timeline-item-reveal {
+  .fact-term-body,
+  .timeline-item-reveal,
+  .scroll-reveal-pending,
+  .scroll-reveal-visible {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
@@ -5649,6 +5783,11 @@ html, body {
     font-weight: 400;
     color: #444 !important;
     word-break: break-all;
+  }
+
+  .scroll-reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .footer {
